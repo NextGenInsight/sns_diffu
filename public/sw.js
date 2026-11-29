@@ -3,7 +3,7 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 // Only cache public illustrations. Private API responses and journals stay off this cache.
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
-  if (u.origin === self.location.origin && u.pathname.startsWith("/art/"))
+  if (u.origin === self.location.origin && u.pathname.includes("/art/"))
     e.respondWith(
       caches.open("art-v1").then(async (c) => {
         const cached = await c.match(e.request);

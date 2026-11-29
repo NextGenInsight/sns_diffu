@@ -14,7 +14,10 @@ const rfc1918DevOrigins = [
   ...Array.from({ length: 16 }, (_, i) => `172.${16 + i}.*.*`),
 ];
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+
 export default {
+  ...(basePath ? { basePath } : {}),
   distDir: process.env.E2E_LOCAL_DB === "1" ? ".next-e2e" : ".next",
   devIndicators: false,
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],

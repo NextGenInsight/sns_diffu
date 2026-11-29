@@ -1,3 +1,15 @@
+export const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(
+  /\/+$/,
+  "",
+);
+
+export function withBase(path: string) {
+  if (!path.startsWith("/")) return path;
+  if (basePath && (path === basePath || path.startsWith(basePath + "/")))
+    return path;
+  return basePath ? `${basePath}${path}` : path;
+}
+
 export const app = {
   languages: ["ko", "en"] as const,
   defaultLanguage: "ko" as const,

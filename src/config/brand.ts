@@ -1,3 +1,5 @@
+import { withBase } from "./app";
+
 export const brand = {
   name: { ko: "디퓨", en: "DIFFU" },
   wordmark: "diffu.",
@@ -16,10 +18,10 @@ export const brand = {
     ink: "#252439",
     paper: "#faf9f6",
   },
-  socialImage: "/art/hero.svg",
-  logo: "/art/mark.svg",
+  socialImage: withBase("/art/hero.svg"),
+  logo: withBase("/art/mark.svg"),
   icons: [192, 512].map((size) => ({
-    src: `/icon-${size}.png`,
+    src: withBase(`/icon-${size}.png`),
     sizes: `${size}x${size}`,
     type: "image/png",
   })),

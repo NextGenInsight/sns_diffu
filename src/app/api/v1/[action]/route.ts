@@ -5,6 +5,7 @@ import { service, session, hash, Fault } from "@/server/service";
 import { store } from "@/server/db";
 import { authClient, cookieOptions } from "@/server/auth";
 import { isPrivateNetworkHost } from "@/server/local-network";
+import { withBase } from "@/config/app";
 import { features } from "@/config/features";
 export const runtime = "nodejs";
 const actions = new Set(
@@ -19,7 +20,7 @@ export async function POST(
   try {
     const { action } = await params;
     const origin =
-      process.env.APP_ORIGIN ||
+      (process.env.APP_ORIGIN ? new URL(process.env.APP_ORIGIN).origin : "") ||
       (process.env.NODE_ENV === "development"
         ? "http://" + req.headers.get("host")
         : req.nextUrl.origin);
@@ -34,6 +35,7 @@ export async function POST(
       throw new Fault("invalid", 403);
     if (
       features.demo &&
+      process.env.ALLOW_PUBLIC_DEMO !== "true" &&
       !isPrivateNetworkHost(new URL(origin).hostname)
     )
       throw new Fault("invalid", 403);
@@ -133,7 +135,7 @@ export async function POST(
       const { data, error } = await sup.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: origin + "/auth/callback",
+          redirectTo: origin + withBase("/auth/callback"),
           skipBrowserRedirect: true,
         },
       });

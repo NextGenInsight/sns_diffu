@@ -8,7 +8,8 @@ export const features = {
   statsSeconds: 60,
   adultOnly: true,
   demo:
-    process.env.NODE_ENV === "development" &&
+    (process.env.NODE_ENV === "development" ||
+      process.env.ALLOW_PUBLIC_DEMO === "true") &&
     !process.env.SUPABASE_URL &&
     !process.env.DATABASE_URL,
   aiInputChars: 800,

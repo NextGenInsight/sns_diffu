@@ -1,5 +1,6 @@
 import { copy, type Key } from "@/lib/copy";
 import { useEffect, useState } from "react";
+import { withBase } from "@/config/app";
 import { brand } from "@/config/brand";
 import { axisLabels } from "@/lib/daily";
 import { characters } from "@/lib/characters";
@@ -29,9 +30,9 @@ export function AssessmentResult({
 }) {
   const t = (key: Key) => copy[key][k];
   const character = characters[report.type],
-    art = character
-      ? "/art/characters/" + report.type + ".svg"
-      : "/art/idea.svg";
+    art = withBase(
+      character ? "/art/characters/" + report.type + ".svg" : "/art/idea.svg",
+    );
   const name = character ? character[k] : t("explorer");
   const description = character ? character[2 + k] : t("unresolved");
   const previous = report.selfReported || report.previousType;

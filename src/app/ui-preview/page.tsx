@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { features } from "@/config/features";
 import { isPrivateNetworkHost } from "@/server/local-network";
 import { types, polls } from "@/lib/bank";
-import { ageGroups } from "@/config/app";
+import { ageGroups, withBase } from "@/config/app";
 import { Insight } from "@/components/Insight";
 import { PreviewPost } from "./post";
 export const dynamic = "force-dynamic";
@@ -41,7 +41,7 @@ export default async function Preview({
   );
   return (
     <main className="preview narrow" lang={k ? "en" : "ko"}>
-      <a href="/">← {k ? "Today" : "오늘"}</a>
+      <a href={withBase("/")}>← {k ? "Today" : "오늘"}</a>
       <h1>{k ? "Developer UI preview" : "개발자 UI 미리보기"}</h1>
       <p className="cohortNote">
         {k

@@ -1,4 +1,5 @@
 import type { Key } from "./copy";
+import { withBase } from "../config/app";
 export function dailyTitle(
   type: string | undefined,
   state: { mood: number; energy: number; social: number },
@@ -122,5 +123,5 @@ export function dailyArt(title: Key) {
         refresh: "ISFP",
       } as Record<string, string>
     )[title] || "ISFP";
-  return "/art/characters/" + code + ".svg";
+  return withBase("/art/characters/" + code + ".svg");
 }

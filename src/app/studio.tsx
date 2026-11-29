@@ -3,7 +3,7 @@ import { dailyTitle, skyPrompt, guidance, dailyArt } from "@/lib/daily";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { features } from "@/config/features";
 import { brand } from "@/config/brand";
-import { dayKey, ageLabel, type Lang } from "@/config/app";
+import { dayKey, ageLabel, withBase, type Lang } from "@/config/app";
 import { copy, type Key } from "@/lib/copy";
 import {
   modes,
@@ -66,7 +66,7 @@ function Icon({ n }: { n: number }) {
   );
 }
 async function api(action: string, data: Data = {}) {
-  const r = await fetch("/api/v1/" + action, {
+  const r = await fetch(withBase("/api/v1/" + action), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -176,7 +176,7 @@ export default function Studio() {
         .catch(msg);
     }
     if ("serviceWorker" in navigator)
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register(withBase("/sw.js")).catch(() => {});
   }, []);
   useEffect(() => {
     const manifest = document.querySelector<HTMLLinkElement>(
@@ -403,13 +403,15 @@ export default function Studio() {
             <img
               className="featureIllo"
               loading={lead ? "eager" : "lazy"}
-              src={sceneCover(p.id) ?? "/art/questions/" + p.id + ".svg"}
+              src={
+                sceneCover(p.id) ?? withBase("/art/questions/" + p.id + ".svg")
+              }
               alt={p.options.map((o) => o[k]).join(" / ")}
             />
           ) : (
             <>
-              <img src={"/art/" + p.art[0] + ".svg"} alt="" />
-              <img src={"/art/" + p.art[1] + ".svg"} alt="" />
+              <img src={withBase("/art/" + p.art[0] + ".svg")} alt="" />
+              <img src={withBase("/art/" + p.art[1] + ".svg")} alt="" />
             </>
           )}
         </div>
@@ -579,7 +581,7 @@ export default function Studio() {
                         12 {t("qcount")} · {t("minutes")}
                       </small>
                     </div>
-                    <img src="/art/hero.svg" alt={t("discover")} />
+                    <img src={withBase("/art/hero.svg")} alt={t("discover")} />
                   </>
                 )}
               </article>
@@ -1468,7 +1470,7 @@ export default function Studio() {
                       readOnly
                       aria-label={t("share")}
                       onFocus={(e) => e.target.select()}
-                      value={location.origin + "/?q=" + token}
+                      value={location.origin + withBase("/?q=") + token}
                     />
                   )}
                 </>
@@ -1481,7 +1483,7 @@ export default function Studio() {
               {links.map((l, i) => (
                 <div key={i}>
                   <p>{polls.find((p) => p.id === l.question)?.q[k]}</p>
-                  <input readOnly value={location.origin + "/?q=" + l.token} />
+                  <input readOnly value={location.origin + withBase("/?q=") + l.token} />
                   {l.choice && (
                     <p>
                       {t("actual")} ·{" "}

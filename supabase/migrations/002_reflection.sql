@@ -1,0 +1,16 @@
+set search_path to app_private;
+create table assessment_questions(version text, id text, axis smallint not null, primary key(version,id));
+insert into assessment_questions select '1.0','s'||n, (n-1)%4 from generate_series(1,52) n;
+create table assessment_answers(assessment uuid references assessments on delete cascade,version text,question text,choice text not null check(choice in('a','b','skip')),primary key(assessment,question),foreign key(version,question) references assessment_questions);
+insert into assessment_answers select a.id,a.version,e.key,e.value from assessments a cross join lateral jsonb_each_text(a.answers) e;
+create table question_vote_aggregates(question text primary key references questions, sampled_at timestamptz not null, groups jsonb not null);
+create table feed_pages(id uuid primary key,owner uuid references profiles,mode text not null,post_ids uuid[] not null,expires timestamptz not null);
+create index feed_pages_expiry on feed_pages(expires);
+alter table ai_requests add column model text not null default 'reflection-v1', add column input_tokens int not null default 0, add column output_tokens int not null default 0, add column cost_usd numeric not null default 0;
+alter table private_profiles add column birthday date;
+alter table posts add column badge_kind text not null default 'type' check(badge_kind in ('type','daily'));
+alter table assessment_questions enable row level security;
+alter table assessment_answers enable row level security;
+alter table question_vote_aggregates enable row level security;
+alter table feed_pages enable row level security;
+reset search_path;

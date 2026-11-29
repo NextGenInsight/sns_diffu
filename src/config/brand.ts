@@ -16,6 +16,7 @@ export const brand = {
     ink: "#252439",
     paper: "#faf9f6",
   },
+  socialImage: "/art/hero.svg",
   logo: "/art/mark.svg",
   icons: [192, 512].map((size) => ({
     src: `/icon-${size}.png`,

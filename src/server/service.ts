@@ -1,8 +1,9 @@
+import { voteResults } from "./votes";
 import { randomUUID, randomBytes, createHash } from "node:crypto";
 import { reflect, providerAvailable } from "./reflection";
 import { z } from "zod";
 import { features as f } from "../config/features";
-import { dayKey } from "../config/app";
+import { dayKey, ageGroups } from "../config/app";
 import { modes, score, types, polls } from "../lib/bank";
 import { store, type Query, type Row } from "./db";
 const id = () => randomUUID(),
@@ -12,7 +13,7 @@ const id = () => randomUUID(),
   lang = z.enum(["ko", "en"]),
   type = z.enum(types),
   avatar = z.enum(["✳", "☀", "☁", "✿"]),
-  ages = z.enum(["18-19", "20", "30", "40", "50", "60+"]),
+  ages = z.enum(ageGroups),
   choice = z.enum(["a", "b"]);
 export const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 import { Fault } from "./fault";
@@ -30,48 +31,6 @@ export async function session(subject: string) {
   return token;
 }
 const topics = ["work", "love", "life", "hobby"] as const;
-async function stats(q: Query, poll: string, user: Row) {
-  const [mine] = await q(
-    "select choice from question_votes where owner=$1 and question=$2",
-    [user.id, poll],
-  );
-  if (!mine) return null;
-  let [entry] = await q(
-    "select groups as rows, sampled_at as at from question_vote_aggregates where question=$1 and sampled_at>now()-$2*interval '1 second'",
-    [poll, f.statsSeconds],
-  );
-  if (!entry) {
-    const rows = await q(
-      "select choice,type,age_group,count(*)::int as n from question_votes where question=$1 group by choice,type,age_group",
-      [poll],
-    );
-    [entry] = await q(
-      "insert into question_vote_aggregates values($1,now(),$2::text::jsonb) on conflict(question) do update set sampled_at=excluded.sampled_at,groups=excluded.groups returning groups as rows,sampled_at as at",
-      [poll, JSON.stringify(rows)],
-    );
-  }
-  const counts = (rows: Row[]) => {
-    const a = rows.reduce((n, r) => n + (r.choice === "a" ? r.n : 0), 0),
-      b = rows.reduce((n, r) => n + (r.choice === "b" ? r.n : 0), 0);
-    return { a, b, total: a + b };
-  };
-  const all = counts(entry.rows);
-  const groups = (values: readonly string[], key: string) =>
-    Object.fromEntries(
-      values.map((v) => {
-        const c = counts(entry.rows.filter((r: Row) => r[key] === v));
-        return [v, c.total >= f.minCohort ? c : null];
-      }),
-    );
-  return {
-    mine: mine.choice,
-    total: all.total,
-    overall: all.total >= f.minCohort ? all : null,
-    types: groups(types, "type"),
-    ages: groups(ages.options, "age_group"),
-    at: entry.at,
-  };
-}
 export async function service(action: string, d: Row, subject: string | null) {
   const db = await store();
   if (action === "ai") return reflect(db, d, subject);
@@ -182,11 +141,7 @@ export async function service(action: string, d: Row, subject: string | null) {
               await q("select count(*) from ai_requests where owner=$1", [u.id])
             )[0].count,
           ),
-        votes: Object.fromEntries(
-          await Promise.all(
-            polls.map(async (p) => [p.id, await stats(q, p.id, u)]),
-          ),
-        ),
+        votes: await voteResults(q, u.id),
       };
     }
     if (action === "shared") {
@@ -282,7 +237,7 @@ export async function service(action: string, d: Row, subject: string | null) {
           "insert into question_votes values($1,$2,$3,$4,$5) on conflict do nothing",
           [u.id, poll, choice.parse(d.choice), u.type, u.age_group],
         );
-        return await stats(q, poll, u);
+        return (await voteResults(q, u.id, poll))[poll];
       }
       case "person": {
         const args = [

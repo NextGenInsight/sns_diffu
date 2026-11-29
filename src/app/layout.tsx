@@ -8,7 +8,7 @@ export const metadata = {
   openGraph: {
     title: brand.name.ko,
     description: brand.openGraph.ko,
-    images: ["/art/hero.svg"],
+    images: [brand.socialImage],
   },
   appleWebApp: { capable: true, title: brand.pwa.ko },
 };

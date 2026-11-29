@@ -3,6 +3,8 @@ import { existsSync } from "node:fs";
 const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 export default defineConfig({
   testDir: "tests/browser",
+  // Browser scenarios share one local database and a development server.
+  workers: 1,
   use: {
     baseURL: "http://127.0.0.1:4327",
     viewport: { width: 390, height: 844 },

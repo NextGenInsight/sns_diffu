@@ -137,7 +137,6 @@ export default function Studio() {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
   useEffect(() => {
-    setSuggest(null);
     const manifest = document.querySelector<HTMLLinkElement>(
       'link[rel="manifest"]',
     );
@@ -147,6 +146,7 @@ export default function Studio() {
     document.documentElement.dataset.theme = theme;
     document.title = brand.name[lang] + " · " + brand.slogan[lang];
   }, [lang, theme]);
+  useEffect(() => setSuggest(null), [lang]);
   useEffect(() => {
     if (panel && !dialog.current?.open) dialog.current?.showModal();
     if (!panel) dialog.current?.close();
@@ -271,10 +271,26 @@ export default function Studio() {
     publicType: boolean,
     publicAge: boolean,
   ) {
-    if (u) await api("settings", { lang: newLang, publicType, publicAge });
-    localStorage.setItem("lang", newLang);
     setLang(newLang);
-    if (u) await refresh();
+    if (u) {
+      setHome((current) => ({
+        ...current,
+        user: {
+          ...current.user,
+          lang: newLang,
+          public_type: publicType,
+          public_age: publicAge,
+        },
+      }));
+      try {
+        await api("settings", { lang: newLang, publicType, publicAge });
+      } catch (error) {
+        setLang(lang);
+        setHome((current) => ({ ...current, user: u }));
+        throw error;
+      }
+    }
+    localStorage.setItem("lang", newLang);
   }
   function resultsBar(c: Data | null) {
     return c ? (
@@ -579,6 +595,7 @@ export default function Studio() {
               <label>
                 {t("language")}
                 <select
+                  disabled={busy}
                   value={lang}
                   onChange={(e) =>
                     void work(() =>
@@ -624,6 +641,7 @@ export default function Studio() {
                     <label className="inline" key={v}>
                       <input
                         type="checkbox"
+                        disabled={busy}
                         checked={v === "showAge" ? u.public_age : u.public_type}
                         onChange={(e) =>
                           void work(() =>

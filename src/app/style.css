@@ -725,3 +725,812 @@ progress {
 .wordmark {
   letter-spacing: -0.065em;
 }
+
+/* V0.2 shared surfaces and form controls */
+:root {
+  scrollbar-gutter: stable;
+}
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #8a69df;
+  outline-offset: 3px;
+}
+button,
+select,
+summary {
+  touch-action: manipulation;
+}
+select {
+  appearance: none;
+  border-radius: 12px;
+  background: var(--card)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23856aaa' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  padding-right: 38px;
+}
+input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  padding: 0;
+  border: 1.5px solid #9c92a8;
+  border-radius: 6px;
+  background: var(--card);
+  vertical-align: middle;
+}
+input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+input[type="checkbox"]:checked:after {
+  content: "";
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  width: 5px;
+  height: 10px;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details > summary:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  margin: 0 5px 4px 0;
+}
+details[open] > summary:after {
+  transform: rotate(225deg);
+  margin-bottom: 0;
+}
+progress {
+  appearance: none;
+  border: 0;
+  height: 7px;
+  background: #e5dfec;
+  border-radius: 99px;
+  overflow: hidden;
+  display: block;
+  margin: 9px 0 14px;
+}
+progress::-webkit-progress-bar {
+  background: #e5dfec;
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.2s;
+}
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.heading {
+  margin: 23px 0 15px;
+}
+.heading h1 {
+  font-size: clamp(30px, 3.2vw, 43px);
+  margin: 3px 0;
+}
+.top {
+  height: 65px;
+}
+.box,
+.socialPost,
+.feedCheck {
+  padding: 20px;
+  border-radius: 19px;
+}
+.box p {
+  margin: 6px 0 11px;
+}
+.twocol,
+.landing,
+.pollGrid {
+  gap: 12px;
+}
+.hero {
+  min-height: 210px;
+}
+.hero > div {
+  padding: 20px 0 20px 25px;
+}
+.hero h2 {
+  margin: 12px 0 6px;
+}
+.hero small {
+  margin-top: 6px;
+}
+.todayStream {
+  display: grid;
+  gap: 17px;
+}
+.todayStream > section,
+.todayStream > .twocol,
+.todayStream > .landing {
+  margin: 0;
+  min-width: 0;
+}
+.todayStream .sectionTitle {
+  margin-bottom: 8px;
+}
+.pollcard h3 {
+  font-size: clamp(17px, 1.5vw, 21px);
+}
+.pollArt {
+  height: 82px;
+}
+.pollArt img {
+  max-height: 65px;
+}
+.memberStream {
+  grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+  align-items: start;
+  grid-template-areas: "questions daily" "posts other";
+}
+.memberStream .questionShelf {
+  grid-area: questions;
+}
+.memberStream .landing {
+  grid-area: daily;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.miniTest {
+  order: 2;
+}
+.miniTest .soft {
+  color: var(--accent);
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 8px;
+  font-size: 0.87rem;
+}
+.memberStream .homeFeed {
+  grid-area: posts;
+}
+.memberStream > .twocol {
+  grid-area: other;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.memberStream .pollGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.memberStream .pollGrid > .pollcard:first-child {
+  grid-column: 1/-1;
+}
+.memberStream .pollcard {
+  display: grid;
+  grid-template-columns: 86px 1fr 22px;
+  align-items: center;
+  text-align: left;
+  border-radius: 17px;
+  padding: 8px;
+  gap: 9px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  min-height: 78px;
+}
+.memberStream .pollcard > div:not(.pollArt) {
+  padding: 0;
+}
+.memberStream .pollcard > b {
+  position: static;
+}
+.memberStream .pollArt {
+  background: #ebe4fa;
+  border-radius: 12px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.memberStream .pollArt img {
+  width: 40px;
+  height: 43px;
+  margin: 0;
+}
+.memberStream .pollcard:first-child {
+  background: #e7dff9;
+  color: #302742;
+  border: 0;
+  grid-template-columns: 1fr 135px 22px;
+  padding: 16px 20px;
+}
+.memberStream .pollcard:first-child .pollArt {
+  grid-column: 2;
+  grid-row: 1;
+  height: 84px;
+  background: #f4effc;
+}
+.memberStream .pollcard:first-child > div:nth-child(2) {
+  grid-row: 1;
+  grid-column: 1;
+}
+.memberStream .pollcard:first-child .pollArt img {
+  width: 62px;
+  height: 64px;
+}
+.memberStream .pollcard:first-child h3 {
+  font-size: 24px;
+}
+.memberStream .archive {
+  margin: 4px 0 0;
+  padding: 2px 0;
+}
+.check {
+  position: relative;
+  padding: 17px 19px;
+}
+.dayAvatar {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 66px;
+}
+.check:has(.dayAvatar) h2 {
+  padding-right: 50px;
+}
+.faces button {
+  min-width: 40px;
+}
+.homeFeed > .socialPost + .socialPost {
+  margin-top: 10px;
+}
+.feedStack {
+  display: grid;
+  gap: 12px;
+}
+.feedTabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px 4px 7px;
+  scrollbar-width: thin;
+}
+.feedTabs button {
+  flex: none;
+  border: 0;
+  border-radius: 22px;
+  padding: 7px 11px;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+.feedTabs button[aria-pressed="true"] {
+  background: #e9e2fa;
+  color: #50349a;
+}
+.sectionTitle:has(.feedTabs) {
+  align-items: center;
+}
+.sectionTitle:has(.feedTabs) > .primary {
+  flex: none;
+}
+.socialPost,
+.feedCheck {
+  border: 1px solid var(--line);
+  background: var(--card);
+  min-width: 0;
+}
+.postHead,
+.feedCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.authorIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #dfd7f7;
+  color: #7355ad;
+  font-size: 21px;
+}
+.postHead small,
+.postDate,
+.extraReactions summary,
+.insight small,
+.axisRow small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.postDate {
+  display: block;
+}
+.postBody {
+  margin: 14px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.postMenu {
+  position: relative;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+}
+.postMenu summary {
+  padding: 4px 8px;
+}
+.postMenu summary:after {
+  display: none;
+}
+.postMenu > div {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  min-width: 115px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 5px;
+  border-radius: 12px;
+  box-shadow: 0 7px 22px #19102622;
+}
+.postMenu button {
+  display: block;
+  width: 100%;
+  padding: 7px;
+}
+.postActions,
+.resultActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.postActions {
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+}
+.postActions button,
+.extraReactions button,
+.resultActions button {
+  padding: 7px 10px;
+  border-radius: 11px;
+  font-size: 0.88rem;
+}
+.postActions i {
+  font-style: normal;
+  color: #7955ae;
+  font-size: 17px;
+}
+.postActions button[aria-pressed="true"],
+.extraReactions button[aria-pressed="true"] {
+  background: #eee6fb;
+  color: #57418d;
+}
+.extraReactions {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.extraReactions summary {
+  justify-content: flex-start;
+  min-height: 28px;
+}
+.feedCheck {
+  background: #d9efe3;
+  color: #294638;
+}
+.feedCheck img {
+  width: 66px;
+}
+.feedCheck button {
+  margin-left: auto;
+}
+.commentRow,
+.cohortNote {
+  background: var(--paper);
+  padding: 9px 13px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.previewLink {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+.insightBar {
+  margin: 10px 0;
+}
+.insightBar > div:last-child,
+.axisRow > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+.axisTrack {
+  height: 8px;
+  background: #99d8bf;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.axisTrack.unknown {
+  background: var(--line);
+}
+.axisTrack i {
+  display: block;
+  height: 100%;
+  background: #9471d2;
+}
+.peopleCompare,
+.comparison {
+  border-left: 3px solid #93ccb5;
+  padding: 5px 12px;
+  margin: 12px 0;
+  background: var(--paper);
+}
+.insight details {
+  margin: 6px 0;
+  padding: 5px 0;
+}
+.insight h3,
+.insight h4,
+.feedCheck h3 {
+  font-weight: 750;
+}
+.preview {
+  padding: 24px 0;
+}
+.preview h1 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+.preview .box {
+  margin: 14px 0;
+}
+dialog {
+  padding: 0;
+  overflow: hidden;
+  max-height: min(88dvh, 840px);
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.modalTop {
+  padding: 10px 16px;
+  margin: 0;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.modalTop button {
+  width: 40px;
+  height: 40px;
+}
+.modalBody {
+  padding: 16px 20px max(18px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.modalBody h2 {
+  font-size: 24px;
+  margin: 9px 0 12px;
+}
+.choices {
+  margin: 14px 0;
+}
+.choices button {
+  overflow: hidden;
+}
+.choices img {
+  width: 100%;
+  height: 82px;
+  object-fit: contain;
+}
+.questionSlide .choices img {
+  height: 100px;
+}
+.questionSlide {
+  animation: slideIn 0.18s ease-out;
+}
+@keyframes slideIn {
+  from {
+    opacity: 0.6;
+    transform: translateX(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.resultHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #e8dff7;
+  color: #30283c;
+  padding: 16px;
+  border-radius: 16px;
+}
+.resultHero img {
+  width: 30%;
+}
+.resultHero h2 {
+  font-size: 44px;
+  letter-spacing: -0.06em;
+  margin: 3px 0;
+}
+.resultHero h3 {
+  font-size: 19px;
+  font-weight: 750;
+}
+.axisRow {
+  margin: 12px 0;
+}
+.resultActions button {
+  border: 1px solid var(--line);
+}
+.resultActions button:disabled {
+  opacity: 0.62;
+}
+@media (max-width: 830px) {
+  .memberStream {
+    display: flex;
+    flex-direction: column;
+  }
+  .memberStream > section,
+  .memberStream > .landing,
+  .memberStream > .twocol {
+    width: 100%;
+  }
+  .memberStream .questionShelf {
+    order: 0;
+  }
+  .memberStream .homeFeed {
+    order: 2;
+  }
+  .memberStream .landing {
+    order: 1;
+  }
+  .memberStream > .twocol {
+    order: 3;
+  }
+  .memberStream .landing .miniTest {
+    align-self: flex-start;
+  }
+  .memberStream .check .dayAvatar {
+    position: static;
+    float: right;
+    width: 52px;
+  }
+  .memberStream .check h2 {
+    padding: 0;
+  }
+  .memberStream .pollcard:first-child {
+    grid-template-columns: 1fr 95px 18px;
+  }
+  .memberStream .pollcard:first-child .pollArt img {
+    width: 44px;
+  }
+  .memberStream .pollcard:not(:first-child) {
+    grid-template-columns: 1fr 15px;
+  }
+  .memberStream .pollcard:not(:first-child) .pollArt {
+    display: none;
+  }
+  .memberStream .pollcard:first-child h3 {
+    font-size: 21px;
+  }
+  .memberStream .check .faces {
+    position: static;
+    margin: 8px 0;
+  }
+  .feedTabs {
+    max-width: 100%;
+  }
+  .sectionTitle:has(.feedTabs) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .feedStack .pollcard {
+    width: 100%;
+  }
+}
+@media (max-width: 570px) {
+  .top {
+    height: 56px;
+  }
+  .heading {
+    margin: 16px 0 10px;
+  }
+  .hero {
+    min-height: 185px;
+  }
+  .hero > div {
+    padding: 15px 0 16px 16px;
+  }
+  .hero h2 {
+    font-size: 26px;
+  }
+  .todayStream {
+    gap: 13px;
+  }
+  .box,
+  .socialPost,
+  .feedCheck {
+    padding: 14px;
+  }
+  .postActions {
+    justify-content: space-between;
+  }
+  .postActions button {
+    padding: 5px 4px;
+    font-size: 0.77rem;
+  }
+  .choices button {
+    padding: 8px;
+  }
+  .modalBody {
+    padding: 13px 16px 20px;
+  }
+  .questionSlide .choices img {
+    height: 86px;
+  }
+  .modalTop {
+    padding: 6px 12px;
+  }
+  .feedTabs button {
+    padding: 7px 9px;
+  }
+  .memberStream .pollcard span {
+    font-size: 11px;
+  }
+  .memberStream .check {
+    padding: 14px;
+  }
+  .memberStream .check p {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.feedPeople {
+  border-left: 4px solid #9cd3bd;
+}
+.feedPeople small {
+  display: block;
+  color: var(--muted);
+  margin: 6px 0;
+}
+@media (max-width: 830px) {
+  .memberStream .homeFeed {
+    order: 1;
+  }
+  .memberStream .landing {
+    order: 2;
+  }
+}
+.todayStream .sectionTitle,
+.feedStack .sectionTitle {
+  margin: 0 0 8px;
+}
+.homeFeed .sectionTitle .textBtn {
+  margin: 0;
+}
+.memberStream .questionShelf > .sectionTitle > small {
+  font-size: 12px;
+}
+.memberStream > .twocol {
+  align-self: start;
+}
+.pollcard.leadPoll .pollArt {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.pollcard.leadPoll .pollArt img.featureIllo {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+  transform: none;
+}
+.memberStream .pollcard.leadPoll {
+  grid-template-columns: minmax(0, 1fr) 175px 20px;
+}
+.memberStream .leadPoll .pollArt {
+  height: 104px;
+  width: 100%;
+  min-height: 0;
+  background: none;
+}
+.memberStream .pollcard:not(.leadPoll) h3 {
+  font-size: 17px;
+  margin: 3px 0;
+}
+.memberStream .pollcard:not(.leadPoll) > div:nth-child(2) > small {
+  display: none;
+}
+.memberStream .pollcard:not(.leadPoll) .pollArt {
+  gap: 0;
+}
+html[data-theme="dark"] .check small,
+html[data-theme="dark"] .resultHero small,
+html[data-theme="dark"] .memberStream .leadPoll span,
+html[data-theme="dark"] .feedCheck small {
+  color: #514660;
+}
+@media (max-width: 570px) {
+  .memberStream .pollcard.leadPoll {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    padding: 12px;
+    gap: 5px;
+  }
+  .memberStream .leadPoll > b {
+    display: none;
+  }
+  .memberStream .leadPoll .pollArt {
+    height: 80px;
+    min-height: 0;
+  }
+  .memberStream .pollcard h3 {
+    padding-right: 0;
+  }
+  .memberStream .pollcard:not(.leadPoll) {
+    min-height: 62px;
+    padding: 9px;
+  }
+  .memberStream .pollcard:not(.leadPoll) span {
+    display: none;
+  }
+  .memberStream .pollcard:not(.leadPoll) h3 {
+    font-size: 15px;
+  }
+  .memberStream .leadPoll h3 {
+    font-size: 20px;
+  }
+  .memberStream .leadPoll span {
+    font-size: 12px;
+  }
+  .todayStream .sectionTitle > small {
+    max-width: 132px;
+  }
+  .memberStream .pollGrid {
+    gap: 7px;
+  }
+  .postMenu summary {
+    min-width: 38px;
+    justify-content: center;
+  }
+  .postActions {
+    gap: 2px;
+  }
+  .postActions button {
+    min-height: 38px;
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "diffu-web",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scripts": {
     "dev": "next dev --webpack -H 127.0.0.1 -p 4317",
     "build": "next build --webpack",

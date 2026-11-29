@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { bank, modes, score } from "../src/lib/bank";
+import { bank, modes, score, followUpQuestions, types } from "../src/lib/bank";
 import { service } from "../src/server/service";
 import { createHash } from "node:crypto";
 import { voteResults } from "../src/server/votes";
@@ -153,9 +153,10 @@ describe("privacy and participation", () => {
 describe("state, recommendations and trial accounting", () => {
   it("stores each canonical assessment answer and leaves daily state independent", async () => {
     const answers = Object.fromEntries(modes.quick.map((q) => [q.id, "b"]));
-    expect((await call("assessment", { mode: "quick", answers })).type).toBe(
-      "INFP",
-    );
+    const report = await call("assessment", { mode: "quick", answers });
+    expect(report.type).toBe("INFP");
+    expect((await call("home")).user.type).toBe("ENTJ");
+    await call("applyAssessment", { assessment: report.assessment });
     const db = await store();
     expect(
       +(await db.q("select count(*) as n from assessment_answers"))[0].n,
@@ -435,4 +436,133 @@ it("denies direct access to private tables for a client role with no grants", as
       await q("drop role alpha_qa_client");
     }
   });
+});
+
+describe("V0.2 reports and social actions", () => {
+  it("balances all axes, counts non-skipped responses and resolves only sufficient evidence", () => {
+    for (const mode of ["quick", "deep"] as const) {
+      const questions = modes[mode];
+      for (let axis = 0; axis < 4; axis++)
+        expect(questions.filter((q) => q.axis === axis)).toHaveLength(
+          questions.length / 4,
+        );
+      const answers = Object.fromEntries(questions.map((q) => [q.id, "skip"]));
+      answers[questions[0].id] = "a";
+      const sparse = score(mode, answers);
+      expect(sparse.type).toBe("XXXX");
+      expect(sparse.axes[0]).toMatchObject({
+        left: 1,
+        right: 0,
+        answered: 1,
+        leftPercent: 100,
+        letter: "X",
+      });
+      expect(sparse.axes[1].leftPercent).toBeNull();
+      for (const type of types) {
+        const responses = Object.fromEntries(
+          questions.map((q) => [
+            q.id,
+            "E S T J".split(" ")[q.axis] === type[q.axis] ? "a" : "b",
+          ]),
+        );
+        expect(score(mode, responses).type).toBe(type);
+      }
+    }
+  });
+  it("targets uncertain axes with new items and combines both rounds", async () => {
+    const answers = Object.fromEntries(modes.quick.map((q) => [q.id, "a"]));
+    answers.s1 = "b";
+    answers.s9 = "skip";
+    const initial = score("quick", answers);
+    expect(initial.type).toBe("XSTJ");
+    expect(initial.axes[0].leftPercent).toBe(50);
+    const follow = followUpQuestions("quick", answers);
+    expect(follow).toHaveLength(2);
+    expect(follow.every((q) => q.axis === 0 && !(q.id in answers))).toBe(true);
+    const refined = {
+      ...answers,
+      ...Object.fromEntries(follow.map((q) => [q.id, "b"])),
+    };
+    const report = await call("assessment", {
+      mode: "quick",
+      adaptive: true,
+      answers: refined,
+    });
+    expect(report).toMatchObject({
+      type: "ISTJ",
+      answered: 13,
+      asked: 14,
+      adaptive: true,
+    });
+    expect(report.axes[0].rightPercent).toBe(75);
+    await expect(
+      call("assessment", {
+        mode: "quick",
+        adaptive: true,
+        answers: { ...refined, s33: "a" },
+      }),
+    ).rejects.toThrow("invalid");
+    const incomplete = await call("assessment", { mode: "quick", answers });
+    await expect(
+      call("applyAssessment", { assessment: incomplete.assessment }),
+    ).rejects.toThrow("invalid");
+    await expect(
+      call("applyAssessment", { assessment: report.assessment }, "second"),
+    ).rejects.toThrow("invalid");
+    await call("applyAssessment", { assessment: report.assessment });
+    const before = await call("home");
+    await call("applyAssessment", { assessment: report.assessment });
+    expect((await call("home")).history).toEqual(before.history);
+  });
+  it("counts each person's current reaction and supports removing a saved post", async () => {
+    const owner = "post-v2";
+    await call("register", profile, owner);
+    await call("post", { topic: "life", body: "v2 example" }, owner);
+    const row = async () =>
+      (await call("feed", { mode: "latest" }, owner)).items.find(
+        (v: any) => v.body === "v2 example",
+      );
+    const post = (await row()).id;
+    await call("engage", { post, kind: "react", value: "relate" }, owner);
+    await call("engage", { post, kind: "react", value: "cheer" }, owner);
+    await call("engage", { post, kind: "react", value: "cheer" }, "first");
+    expect((await row()).reaction_counts).toEqual({ cheer: 2 });
+    await call("engage", { post, kind: "save" }, owner);
+    expect((await row()).saved).toBe(true);
+    await call("engage", { post, kind: "unsave" }, owner);
+    expect((await row()).saved).toBe(false);
+  });
+});
+
+it("gives explicit age and type preferences priority over matching the viewer's own group", async () => {
+  const view = "pref-priority",
+    older = "pref-older",
+    same = "pref-same";
+  await call("register", { ...profile, type: "ISTJ", age: "30" }, view);
+  for (const [name, age, type] of [
+    [older, "50", "INFP"],
+    [same, "30", "ISTJ"],
+  ]) {
+    await call("register", { ...profile, age, type }, name);
+    await call(
+      "settings",
+      { lang: "ko", publicType: true, publicAge: true },
+      name,
+    );
+    await call("post", { topic: "work", body: name }, name);
+  }
+  const list = async (mode: string) =>
+    (await call("feed", { mode }, view)).items
+      .filter((p: any) => [older, same].includes(p.body))
+      .map((p: any) => p.body);
+  expect(await list("forYou")).toEqual([same, older]);
+  await call(
+    "preferences",
+    { ages: ["50"], types: ["INFP"], topics: [] },
+    view,
+  );
+  expect(await list("forYou")).toEqual([older, same]);
+  expect(await list("generation")).toEqual([same]);
+  expect(await list("similar")).toEqual([same]);
+  expect(await list("different")).toEqual([older]);
 });

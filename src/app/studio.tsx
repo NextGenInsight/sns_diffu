@@ -1,10 +1,21 @@
 "use client";
-import { dailyTitle, skyPrompt, axisLabels } from "@/lib/daily";
+import { dailyTitle, skyPrompt, guidance, dailyArt } from "@/lib/daily";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { brand } from "@/config/brand";
-import { dayKey, type Lang } from "@/config/app";
+import { dayKey, ageLabel, type Lang } from "@/config/app";
 import { copy, type Key } from "@/lib/copy";
-import { modes, polls, types, score, featuredPolls } from "@/lib/bank";
+import {
+  modes,
+  polls,
+  types,
+  score,
+  featuredPolls,
+  followUpQuestions,
+} from "@/lib/bank";
+import { AssessmentResult, type Report } from "@/components/AssessmentResult";
+import { FeedPost } from "@/components/FeedPost";
+import { Bar, Insight, type Distribution } from "@/components/Insight";
+import { choiceArt } from "@/config/assessment-art";
 type Data = Record<string, any>;
 type Mode = keyof typeof modes;
 const tabs = ["today", "feed", "journal", "ai", "me"] as const;
@@ -57,7 +68,9 @@ export default function Studio() {
     [mode, setMode] = useState<Mode>("quick"),
     [index, setIndex] = useState(0),
     [answers, setAnswers] = useState<Record<string, string>>({}),
-    [result, setResult] = useState<Data>({}),
+    [result, setResult] = useState<Report | null>(null),
+    [adaptive, setAdaptive] = useState(false),
+    [applied, setApplied] = useState(false),
     [daily, setDaily] = useState<number[]>([]),
     [pid, setPid] = useState("comfort"),
     [person, setPerson] = useState<Data>({}),
@@ -68,6 +81,7 @@ export default function Studio() {
     [consent, setConsent] = useState(false),
     [shareConsent, allowShare] = useState(false),
     [news, setNews] = useState<Data[]>([]),
+    [loadedFeed, setLoadedFeed] = useState(""),
     [fm, setFm] = useState<Key>("forYou"),
     [asOf, setAsOf] = useState<Data | null>(null),
     [hasMore, setHasMore] = useState(false),
@@ -102,14 +116,16 @@ export default function Studio() {
     return h;
   }
   async function work(fn: () => Promise<unknown>) {
-    if (lock.current) return;
+    if (lock.current) return false;
     lock.current = true;
     setBusy(true);
     setErr("");
     try {
       await fn();
+      return true;
     } catch (e) {
       msg(e);
+      return false;
     } finally {
       lock.current = false;
       setBusy(false);
@@ -157,6 +173,7 @@ export default function Studio() {
     api("feed", { mode: fm })
       .then((v) => {
         if (live) {
+          setLoadedFeed(u.id + "/" + fm);
           setNews(v.items);
           setAsOf(v.cursor);
           setHasMore(!!v.cursor);
@@ -167,14 +184,32 @@ export default function Studio() {
       live = false;
     };
   }, [u?.id, fm, u?.preferences, tab]);
+  const questions = adaptive ? followUpQuestions(mode, answers) : modes[mode];
+  useEffect(() => {
+    if (!panel) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, [!!panel]);
   useEffect(() => {
     if (panel === "test") {
-      const next = modes[mode][index + 1];
-      next?.art.forEach((key) => {
-        new Image().src = "/art/" + key + ".svg";
-      });
+      const next = questions[index + 1];
+      if (next)
+        next.art.forEach((_, i) => {
+          new Image().src = choiceArt(next, i).src;
+        });
     }
-  }, [panel, mode, index]);
+  }, [panel, mode, index, adaptive]);
+  useEffect(() => {
+    const content = dialog.current?.querySelector(".modalBody");
+    if (content) content.scrollTop = 0;
+    if (panel === "test")
+      dialog.current
+        ?.querySelector<HTMLElement>(".questionSlide h2")
+        ?.focus({ preventScroll: true });
+  }, [panel, index, adaptive]);
   const requireUser = (fn: () => void) => {
     if (u) fn();
     else {
@@ -190,13 +225,15 @@ export default function Studio() {
       after?.();
     });
   function start(m: Mode) {
+    setAdaptive(false);
+    setApplied(false);
     setMode(m);
     setIndex(0);
     setAnswers({});
     setPanel("test");
   }
   function answer(c: string) {
-    const qs = modes[mode],
+    const qs = questions,
       next = { ...answers, [qs[index].id]: c };
     setAnswers(next);
     if (index + 1 < qs.length) {
@@ -206,8 +243,8 @@ export default function Studio() {
     void work(async () => {
       setResult(
         u
-          ? await api("assessment", { mode, answers: next })
-          : score(mode, next),
+          ? await api("assessment", { mode, answers: next, adaptive })
+          : score(mode, next, adaptive),
       );
       if (u) await refresh();
       setPanel("result");
@@ -241,7 +278,11 @@ export default function Studio() {
     <select name={name} defaultValue={value}>
       {values.map((v) => (
         <option key={v} value={v}>
-          {labels ? t(v as Key) : v || t("unknown")}
+          {labels
+            ? t(v as Key)
+            : name === "age"
+              ? ageLabel(v, lang)
+              : v || t("unknown")}
         </option>
       ))}
     </select>
@@ -261,7 +302,7 @@ export default function Studio() {
             value={v}
             defaultChecked={selected.includes(v)}
           />
-          {labels ? t(v as Key) : v}
+          {labels ? t(v as Key) : name === "ages" ? ageLabel(v, lang) : v}
         </label>
       ))}
     </div>
@@ -292,36 +333,30 @@ export default function Studio() {
     }
     localStorage.setItem("lang", newLang);
   }
-  function resultsBar(c: Data | null) {
-    return c ? (
-      <div className="bars">
-        <div>
-          <i style={{ width: (c.a / c.total) * 100 + "%" }} />
-        </div>
-        <small>
-          A {c.a} ({Math.round((100 * c.a) / c.total)}%) · B {c.b} (
-          {Math.round((100 * c.b) / c.total)}%)
-        </small>
-      </div>
-    ) : (
-      <small>{t("cohort")}</small>
-    );
-  }
   function pollCard(p: typeof poll, i: number) {
+    const lead = i === 0 && p.id === featured[0].id;
     return (
       <button
         key={p.id}
-        className={"pollcard tint" + i}
+        className={"pollcard tint" + i + (lead ? " leadPoll" : "")}
         onClick={() => openPoll(p.id)}
       >
         <div className="pollArt">
-          <img src={"/art/" + p.art[0] + ".svg"} alt="" />
-          <img src={"/art/" + p.art[1] + ".svg"} alt="" />
+          {lead ? (
+            <img
+              className="featureIllo"
+              src={"/art/questions/" + p.id + ".svg"}
+              alt=""
+            />
+          ) : (
+            <>
+              <img src={"/art/" + p.art[0] + ".svg"} alt="" />
+              <img src={"/art/" + p.art[1] + ".svg"} alt="" />
+            </>
+          )}
         </div>
         <div>
-          <small>
-            {t("pollNum")} 0{i + 1}
-          </small>
+          <small>{t("pollNum")}</small>
           <h3>{p.q[k]}</h3>
           <span>
             {p.options[0][k]} <i>vs</i> {p.options[1][k]}
@@ -352,27 +387,23 @@ export default function Studio() {
       ))}
     </>
   );
-  function resultCard() {
-    const canvas = document.createElement("canvas");
-    canvas.width = 720;
-    canvas.height = 800;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = brand.colors.mint;
-    ctx.fillRect(0, 0, 720, 800);
-    ctx.fillStyle = brand.colors.ink;
-    ctx.font = "bold 54px sans-serif";
-    ctx.fillText(brand.card, 55, 105);
-    ctx.font = "34px sans-serif";
-    ctx.fillText(t(mode === "quick" ? "prelim" : "result"), 55, 275);
-    ctx.font = "bold 130px sans-serif";
-    ctx.fillText(result.type, 55, 460);
-    ctx.font = "32px sans-serif";
-    ctx.fillText(brand.slogan[lang], 55, 710);
-    const a = document.createElement("a");
-    a.download = "my-result.png";
-    a.href = canvas.toDataURL();
-    a.click();
+  const feedReady = !!u && loadedFeed === u.id + "/" + fm;
+  const title = home.daily ? dailyTitle(u?.type, home.daily) : "refresh";
+  const tip = guidance(dayKey(), home.daily, k);
+  const featuredVote = home.votes?.[featured[0].id];
+  function postCard(post: Data) {
+    return (
+      <FeedPost
+        key={post.id}
+        post={post}
+        lang={lang}
+        onAction={(kind, value) =>
+          mutation("engage", { post: post.id, kind, value })
+        }
+      />
+    );
   }
+  const actualPeople = home.people || [];
   return (
     <>
       <header>
@@ -403,17 +434,19 @@ export default function Studio() {
               {date}
             </small>
             <h1>
-              {t(
-                (
-                  {
-                    today: "home",
-                    feed: "socialTitle",
-                    journal: "journalTitle",
-                    ai: "aiTitle",
-                    me: "profile",
-                  } as const
-                )[tab],
-              )}
+              {tab === "today" && home.daily
+                ? t(title)
+                : t(
+                    (
+                      {
+                        today: "home",
+                        feed: "socialTitle",
+                        journal: "journalTitle",
+                        ai: "aiTitle",
+                        me: "profile",
+                      } as const
+                    )[tab],
+                  )}
               <em>.</em>
             </h1>
           </div>
@@ -425,32 +458,55 @@ export default function Studio() {
           </div>
         )}
         {tab === "today" && (
-          <>
+          <div className={u ? "todayStream memberStream" : "todayStream"}>
             <div className="landing">
-              <article className="hero">
-                <div>
-                  <span className="pill">✳ {t("quick")}</span>
-                  <h2>{t("hero")}</h2>
-                  <p>{t("heroSub")}</p>
-                  <button className="primary" onClick={() => start("quick")}>
-                    {t("start")}　→
+              <article className={u ? "miniTest" : "hero"}>
+                {u ? (
+                  <button className="soft" onClick={() => start("quick")}>
+                    {t("start")} →
                   </button>
-                  <small>
-                    12 {t("qcount")} · {t("minutes")}
-                  </small>
-                </div>
-                <img src="/art/hero.svg" alt={t("discover")} />
+                ) : (
+                  <>
+                    {" "}
+                    <div>
+                      <span className="pill">✳ {t("quick")}</span>
+                      <h2>{t("hero")}</h2>
+                      <p>{t("heroSub")}</p>
+                      <button
+                        className="primary"
+                        onClick={() => start("quick")}
+                      >
+                        {t("start")}　→
+                      </button>
+                      <small>
+                        12 {t("qcount")} · {t("minutes")}
+                      </small>
+                    </div>
+                    <img src="/art/hero.svg" alt={t("discover")} />
+                  </>
+                )}
               </article>
               <article className="check">
-                <div className="tiny">☀　{t("daily")}</div>
+                <div className="tiny">{t("daily")}</div>
+                {home.daily && (
+                  <img className="dayAvatar" src={dailyArt(title)} alt="" />
+                )}
                 <h2>
                   {u && home.daily
                     ? t(dailyTitle(u.type, home.daily))
                     : t("mood")}
                 </h2>
-                <p>{t("dailySub")}</p>
+                <p>
+                  {home.daily
+                    ? t("personality") +
+                      " · " +
+                      (u?.type || "—") +
+                      "  /  " +
+                      t(moods[home.daily.mood])
+                    : t("dailySub")}
+                </p>
                 <div className="faces">
-                  {["☂", "☁", "☀"].map((v, i) => (
+                  {["🌧️", "⛅", "☀️"].map((v, i) => (
                     <button
                       key={v}
                       aria-label={t(moods[i])}
@@ -478,10 +534,9 @@ export default function Studio() {
                 </button>
               </article>
             </div>
-            <section>
+            <section className="questionShelf">
               <div className="sectionTitle">
                 <div>
-                  <small className="kicker">{t("insight")}</small>
                   <h2>{t("question")}</h2>
                 </div>
                 <small>{t("hint")}</small>
@@ -514,13 +569,14 @@ export default function Studio() {
               </article>
               <article className="box">
                 <small className="kicker">{t("dailyTag")}</small>
-                <h2>{t("today")}</h2>
+                <h2>
+                  {t("todo")} · {t("avoid")}
+                </h2>
                 <p>
-                  {t("todo")} ·{" "}
-                  {t(home.daily?.energy === 2 ? "doHigh" : "doLow")}
+                  {t("todo")} · {tip.todo}
                 </p>
                 <p>
-                  {t("avoid")} · {t("dont")}
+                  {t("avoid")} · {tip.avoid}
                 </p>
                 {home.daily && (
                   <details>
@@ -578,20 +634,42 @@ export default function Studio() {
                 )}
               </article>
             </div>
-            {news.length > 0 && (
-              <section>
-                <h2>{t("recommended")}</h2>
-                <button className="box" onClick={() => goto("feed")}>
-                  {news[0].body}
-                </button>
+            {u && (
+              <section className="homeFeed">
+                <div className="sectionTitle">
+                  <h2>{t("recommended")}</h2>
+                  <button className="textBtn" onClick={() => goto("feed")}>
+                    {t("feed")} →
+                  </button>
+                </div>
+                {!feedReady ? (
+                  <p role="status">{t("loading")}</p>
+                ) : news.length ? (
+                  news.slice(0, 2).map(postCard)
+                ) : (
+                  <button
+                    className="soft"
+                    onClick={() => {
+                      goto("feed");
+                      setPanel("post");
+                    }}
+                  >
+                    {t("emptyFeed")}　{t("post")} →
+                  </button>
+                )}
               </section>
             )}
-          </>
+          </div>
         )}
         {tab === "me" && (
           <div className="twocol">
             <article className="box">
               <h2>{t("settings")}</h2>
+              {home.demo && (
+                <a className="previewLink" href={"/ui-preview?lang=" + lang}>
+                  {t("devPreview")} ↗
+                </a>
+              )}
               <label>
                 {t("language")}
                 <select
@@ -705,6 +783,7 @@ export default function Studio() {
                         await api("logout");
                         setHome({});
                         setNews([]);
+                        setLoadedFeed("");
                         setSuggest(null);
                         setLinks([]);
                         await refresh();
@@ -924,115 +1003,73 @@ export default function Studio() {
                 "primary",
               )}
             </div>
-            {pollCard(featured[0], 0)}
-            {u && (
-              <div className="twocol">
+            <div className="feedStack">
+              {(feedReady ? news : []).slice(0, 1).map(postCard)}
+              {pollCard(featured[0], 0)}
+              {(feedReady ? news : []).slice(1, 2).map(postCard)}
+              {featuredVote && (
                 <article className="box">
-                  <h3>{t("daily")}</h3>
-                  <p>
-                    {home.daily
-                      ? t(dailyTitle(u.type, home.daily))
-                      : t("dailySub")}
-                  </p>
+                  <small>{t("stats")}</small>
+                  <h3>{featured[0].q[k]}</h3>
+                  <Insight vote={featuredVote} people={[]} k={k} compact />
+                  <button
+                    className="textBtn"
+                    onClick={() => openPoll(featured[0].id)}
+                  >
+                    {t("view")} →
+                  </button>
+                </article>
+              )}
+              {(feedReady ? news : []).slice(2, 3).map(postCard)}
+              {u && actualPeople.length > 0 && (
+                <article className="box feedPeople">
+                  <h3>{t("people")}</h3>
+                  {actualPeople.slice(0, 3).map((person: Data) => (
+                    <div key={person.id}>
+                      {featuredVote?.types[person.type] ? (
+                        <Bar
+                          label={person.alias + " · " + person.type}
+                          counts={featuredVote.types[person.type]}
+                        />
+                      ) : (
+                        <b>
+                          {person.avatar} {person.alias} · {person.type || "—"}
+                        </b>
+                      )}
+                    </div>
+                  ))}
+                  <small>{t("notActual")}</small>
+                  <button
+                    className="textBtn"
+                    onClick={() => openPoll(featured[0].id)}
+                  >
+                    {t("question")} →
+                  </button>
+                </article>
+              )}
+
+              {u && (
+                <article className="feedCheck">
+                  <img src={dailyArt(title)} alt="" />
+                  <div>
+                    <small>{t("daily")}</small>
+                    <h3>{t(home.daily ? title : "mood")}</h3>
+                  </div>
                   {button("daily", () => {
                     setDaily([]);
                     setPanel("check");
                   })}
                 </article>
-                {home.votes?.[featured[0].id] && (
-                  <article className="box">
-                    <h3>{t("stats")}</h3>
-                    <p>
-                      {home.votes[featured[0].id].total} {t("participants")}
-                    </p>
-                    {resultsBar(home.votes[featured[0].id].overall)}
-                    {home.people?.some((p: Data) => p.type) && (
-                      <>
-                        <h3>{t("people")}</h3>
-                        {home.people
-                          .filter((p: Data) => p.type)
-                          .map((p: Data) => (
-                            <div key={p.id}>
-                              {p.alias} · {p.type}
-                              {resultsBar(
-                                home.votes[featured[0].id].types[p.type],
-                              )}
-                            </div>
-                          ))}
-                        <small>{t("notActual")}</small>
-                      </>
-                    )}
-                  </article>
-                )}
-              </div>
-            )}
-            {news.map((v: Data) => (
-              <article className="box" key={v.id}>
-                <small>
-                  {v.avatar}　{v.nickname}　·　{t(v.topic)}　
-                  {v.badge_kind === "daily" && v.badge !== null
-                    ? t(moods[Number(v.badge)])
-                    : v.badge}{" "}
-                  {v.visible_age}
-                </small>
-                <p>{v.body}</p>
-                <div className="chips">
-                  {(
-                    [
-                      "relate",
-                      "same",
-                      "cheer",
-                      "comfort",
-                      "follow",
-                      "bookmark",
-                      "report",
-                      "block",
-                      "mute",
-                    ] as const
-                  ).map((key) => (
-                    <button
-                      key={key}
-                      onClick={() =>
-                        mutation("engage", {
-                          post: v.id,
-                          kind: ["relate", "same", "cheer", "comfort"].includes(
-                            key,
-                          )
-                            ? "react"
-                            : key === "bookmark"
-                              ? "save"
-                              : key,
-                          value: key,
-                        })
-                      }
-                    >
-                      {t(key)}
-                    </button>
-                  ))}
-                </div>
-                {v.replies?.map((r: string, i: number) => (
-                  <p key={i}>↳ {r}</p>
-                ))}
-                <form
-                  onSubmit={(e) => {
-                    const d = form(e);
-                    mutation("engage", {
-                      post: v.id,
-                      kind: "comment",
-                      value: d.value,
-                    });
-                  }}
-                >
-                  <label>
-                    {t("comment")}
-                    <input name="value" required maxLength={800} />
-                  </label>
-                  <button>{t("save")}</button>
-                </form>
-              </article>
-            ))}
-            {!news.length && <p className="box">{t("emptyFeed")}</p>}
-            {hasMore &&
+              )}
+              {(feedReady ? news : []).slice(3).map(postCard)}
+              {!feedReady && u ? (
+                <p role="status">{t("loading")}</p>
+              ) : (
+                !news.length && <p className="cohortNote">{t("emptyFeed")}</p>
+              )}
+            </div>
+            {feedReady &&
+              hasMore &&
               button(
                 "more",
                 () =>
@@ -1139,7 +1176,17 @@ export default function Studio() {
         <b>{brand.wordmark}</b>　{brand.slogan[lang]}
       </footer>
       <nav className="mobileNav">{nav}</nav>
-      <dialog ref={dialog} onCancel={() => setPanel("")}>
+      <dialog
+        aria-label={t(
+          panel === "test"
+            ? "discover"
+            : panel === "poll"
+              ? "insight"
+              : "introTitle",
+        )}
+        ref={dialog}
+        onCancel={() => setPanel("")}
+      >
         <div className="modalTop">
           <small className="kicker">
             {brand.wordmark} /{" "}
@@ -1155,313 +1202,319 @@ export default function Studio() {
             ×
           </button>
         </div>
-        {err && <p role="alert">{t(err as Key)}</p>}
-        {panel === "test" && (
-          <>
-            <small>
-              {t(mode === "quick" ? "quick" : "deepName")}　{index + 1} /{" "}
-              {modes[mode].length}
-            </small>
-            <progress value={index + 1} max={modes[mode].length} />
-            <h2>{modes[mode][index].q[k]}</h2>
-            <div className="choices">
-              {modes[mode][index].options.map((v, i) => (
-                <button
-                  key={i}
-                  disabled={busy}
-                  onClick={() => answer(i ? "b" : "a")}
-                >
-                  <img
-                    src={"/art/" + modes[mode][index].art[i] + ".svg"}
-                    alt=""
-                  />
-                  {v[k]}
-                </button>
-              ))}
-            </div>
-            {index > 0 && button("prev", () => setIndex(index - 1))}{" "}
-            {button("skip", () => answer("skip"))}
-          </>
-        )}
-        {panel === "result" && (
-          <>
-            <small>{t(mode === "quick" ? "prelim" : "result")}</small>
-            <h2 className="big">{result.type}</h2>
-            <p>{t("guide")}</p>
-            {axisLabels.map((pair, i) => (
-              <div className="dimension" key={i}>
-                <span>{pair[0][k]}</span>
-                <meter
-                  min={-1}
-                  max={1}
-                  value={-result.sums[i] / (modes[mode].length / 4)}
-                  aria-label={pair[0][k] + " / " + pair[1][k]}
-                />
-                <span>{pair[1][k]}</span>
-              </div>
-            ))}
-            {button("shareCard", resultCard, "primary")}{" "}
-            {button("close", () => setPanel(""))}
-          </>
-        )}
-        {panel === "check" && (
-          <>
-            <small>{daily.length + 1} / 3</small>
-            <h2>{t((["mood", "energy", "social"] as const)[daily.length])}</h2>
-            {(
-              [moods, ["rest", "steady", "full"], ["alone", "few", "many"]][
-                daily.length
-              ] || []
-            ).map((v, i) => (
-              <button
-                className="option"
-                key={v}
-                onClick={() => {
-                  if (daily.length === 2)
-                    mutation(
-                      "daily",
-                      { mood: daily[0], energy: daily[1], social: i },
-                      () => setPanel(""),
+        <div className="modalBody">
+          {err && <p role="alert">{t(err as Key)}</p>}
+          {panel === "test" && (
+            <>
+              <small aria-live="polite">
+                {adaptive
+                  ? t("followUpLabel")
+                  : t(mode === "quick" ? "quick" : "deepName")}
+                　{index + 1} / {questions.length}
+              </small>
+              <progress
+                aria-label={t("progressLabel")}
+                value={index + 1}
+                max={questions.length}
+              />
+              <div className="questionSlide" key={questions[index].id}>
+                <h2 tabIndex={-1}>{questions[index].q[k]}</h2>
+                <div className="choices">
+                  {questions[index].options.map((option, i) => {
+                    const art = choiceArt(questions[index], i);
+                    return (
+                      <button
+                        key={i}
+                        disabled={busy}
+                        onClick={() => answer(i ? "b" : "a")}
+                      >
+                        <img
+                          src={art.src}
+                          alt=""
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            if (img.getAttribute("src") !== art.fallback)
+                              img.src = art.fallback;
+                          }}
+                        />
+                        {option[k]}
+                      </button>
                     );
-                  else setDaily([...daily, i]);
-                }}
-              >
-                {t(v as Key)}
-              </button>
-            ))}
-          </>
-        )}
-        {panel === "poll" && (
-          <>
-            <h2>{poll.q[k]}</h2>
-            {external ? (
-              <label className="inline">
-                <input
-                  type="checkbox"
-                  checked={shareConsent}
-                  onChange={(e) => allowShare(e.target.checked)}
-                />
-                {t("compare")}
-              </label>
-            ) : null}
-            <div className="choices">
-              {poll.options.map((v, i) => (
+                  })}
+                </div>
+              </div>
+              {index > 0 && button("prev", () => setIndex(index - 1))}{" "}
+              {button("skip", () => answer("skip"))}
+            </>
+          )}
+          {panel === "result" && result && (
+            <AssessmentResult
+              report={result}
+              k={k}
+              busy={busy}
+              applied={applied}
+              canExtend={
+                !adaptive && followUpQuestions(mode, answers).length > 0
+              }
+              onExtend={() => {
+                setAdaptive(true);
+                setApplied(false);
+                setIndex(0);
+                setPanel("test");
+              }}
+              onApply={() =>
+                mutation(
+                  "applyAssessment",
+                  { assessment: result.assessment },
+                  () => setApplied(true),
+                )
+              }
+            />
+          )}
+          {panel === "check" && (
+            <>
+              <small>{daily.length + 1} / 3</small>
+              <h2>
+                {t((["mood", "energy", "social"] as const)[daily.length])}
+              </h2>
+              {(
+                [moods, ["rest", "steady", "full"], ["alone", "few", "many"]][
+                  daily.length
+                ] || []
+              ).map((v, i) => (
                 <button
-                  key={i}
-                  disabled={busy || (!external && !!vote)}
-                  onClick={() =>
-                    external
-                      ? mutation(
-                          "guestAnswer",
-                          {
-                            token,
-                            choice: i ? "b" : "a",
-                            consent: shareConsent,
-                          },
-                          () => {
-                            setPanel("");
-                            setErr("saved");
-                          },
-                        )
-                      : requireUser(() =>
-                          mutation("vote", {
-                            poll: pid,
-                            choice: i ? "b" : "a",
-                          }),
-                        )
-                  }
+                  className="option"
+                  key={v}
+                  onClick={() => {
+                    if (daily.length === 2)
+                      mutation(
+                        "daily",
+                        { mood: daily[0], energy: daily[1], social: i },
+                        () => setPanel(""),
+                      );
+                    else setDaily([...daily, i]);
+                  }}
                 >
-                  <img src={"/art/" + poll.art[i] + ".svg"} alt="" />
-                  {v[k]}
+                  <span aria-hidden="true">
+                    {
+                      [
+                        ["🌧️", "⛅", "☀️"],
+                        ["🌱", "🌿", "🌳"],
+                        ["🌙", "🤝", "🎉"],
+                      ][daily.length][i]
+                    }{" "}
+                  </span>
+                  {t(v as Key)}
                 </button>
               ))}
-            </div>
-            {vote && !external && (
-              <>
-                <p>
-                  {t("myAnswer")} · {poll.options[vote.mine === "a" ? 0 : 1][k]}
-                </p>
-                <h3>
-                  {vote.total} {t("participants")}
-                </h3>
-                {resultsBar(vote.overall)}
-                <details>
-                  <summary>{t("roles")}</summary>
-                  {types.map((v) => (
-                    <div key={v}>
-                      {v}
-                      {resultsBar(vote.types[v])}
-                    </div>
-                  ))}
-                </details>
-                <details>
-                  <summary>{t("byage")}</summary>
-                  {ages.map((v) => (
-                    <div key={v}>
-                      {v}
-                      {resultsBar(vote.ages[v])}
-                    </div>
-                  ))}
-                </details>
-                {home.people?.map((p: Data) => (
-                  <div className="record" key={p.id}>
-                    <b>
-                      {p.alias} · {p.type}
-                    </b>
-                    {resultsBar(vote.types[p.type])}
-                    <small>{t("notActual")}</small>
-                  </div>
-                ))}
-                <small>
-                  {t("time")} {new Date(vote.at).toLocaleTimeString(lang)}
-                </small>
-                <hr />
-                {button(
-                  "share",
-                  () =>
-                    void work(async () => {
-                      const v = await api("share", { poll: pid });
-                      setToken(v.token);
-                    }),
-                )}
-                {token && (
+            </>
+          )}
+          {panel === "poll" && (
+            <>
+              <h2>{poll.q[k]}</h2>
+              {external ? (
+                <label className="inline">
                   <input
-                    readOnly
-                    aria-label={t("share")}
-                    onFocus={(e) => e.target.select()}
-                    value={location.origin + "/?q=" + token}
+                    type="checkbox"
+                    checked={shareConsent}
+                    onChange={(e) => allowShare(e.target.checked)}
                   />
-                )}
-              </>
-            )}
-          </>
-        )}
-        {panel === "links" && (
-          <>
-            <h2>{t("shareLinks")}</h2>
-            {links.map((l, i) => (
-              <div key={i}>
-                <p>{polls.find((p) => p.id === l.question)?.q[k]}</p>
-                <input readOnly value={location.origin + "/?q=" + l.token} />
-                {l.choice && (
-                  <p>
-                    {t("actual")} ·{" "}
-                    {
-                      polls.find((p) => p.id === l.question)?.options[
-                        l.choice === "a" ? 0 : 1
-                      ][k]
+                  {t("compare")}
+                </label>
+              ) : null}
+              <div className="choices">
+                {poll.options.map((v, i) => (
+                  <button
+                    key={i}
+                    disabled={busy || (!external && !!vote)}
+                    onClick={() =>
+                      external
+                        ? mutation(
+                            "guestAnswer",
+                            {
+                              token,
+                              choice: i ? "b" : "a",
+                              consent: shareConsent,
+                            },
+                            () => {
+                              setPanel("");
+                              setErr("saved");
+                            },
+                          )
+                        : requireUser(() =>
+                            mutation("vote", {
+                              poll: pid,
+                              choice: i ? "b" : "a",
+                            }),
+                          )
                     }
-                  </p>
-                )}
-                {button(
-                  "revoke",
-                  () =>
-                    void work(async () => {
-                      await api("revoke", { token: l.token });
-                      setLinks(await api("links"));
-                    }),
-                )}
+                  >
+                    <img src={"/art/" + poll.art[i] + ".svg"} alt="" />
+                    {v[k]}
+                  </button>
+                ))}
               </div>
-            ))}
-          </>
-        )}
-        {panel === "person" && (
-          <form
-            onSubmit={(e) =>
-              mutation("person", { ...form(e), id: person.id }, () =>
-                setPanel(""),
-              )
-            }
-          >
-            <h2>{t("person")}</h2>
-            <label>
-              {t("alias")}
-              <input
-                name="alias"
-                defaultValue={person.alias}
-                required
-                maxLength={40}
-              />
-            </label>
-            <label>
-              {t("relation")}
-              {select(
-                "relation",
-                ["friend", "family", "partner", "colleague"],
-                person.relation,
-                true,
+              {vote && !external && (
+                <>
+                  <p>
+                    {t("myAnswer")} ·{" "}
+                    {poll.options[vote.mine === "a" ? 0 : 1][k]}
+                  </p>
+                  <Insight
+                    vote={vote as Distribution}
+                    people={actualPeople}
+                    k={k}
+                  />
+                  <small>
+                    {t("time")} {new Date(vote.at).toLocaleTimeString(lang)}
+                  </small>
+                  <hr />
+                  {button(
+                    "share",
+                    () =>
+                      void work(async () => {
+                        const v = await api("share", { poll: pid });
+                        setToken(v.token);
+                      }),
+                  )}
+                  {token && (
+                    <input
+                      readOnly
+                      aria-label={t("share")}
+                      onFocus={(e) => e.target.select()}
+                      value={location.origin + "/?q=" + token}
+                    />
+                  )}
+                </>
               )}
-            </label>
-            <label>
-              {t("personality")}
-              {select("type", ["", ...types], person.type)}
-            </label>
-            <label>
-              {t("avatar")}
-              {select("avatar", ["✳", "☀", "☁", "✿"], person.avatar)}
-            </label>
-            <button disabled={busy} className="primary">
-              {t("save")}
-            </button>
-          </form>
-        )}
-        {(panel === "entry" || panel === "post") && (
-          <form
-            onSubmit={(e) =>
-              mutation(
-                panel === "entry" ? "journal" : "post",
-                { ...form(e), id: panel === "entry" ? journal.id : undefined },
-                () => setPanel(""),
-              )
-            }
-          >
-            <h2>{t(panel === "entry" ? "entry" : "story")}</h2>
-            <label>
-              {t(panel === "entry" ? "private" : "story")}
-              <textarea
-                name="body"
-                defaultValue={panel === "entry" ? journal.body : ""}
-                required
-                maxLength={800}
-              />
-            </label>
-            {panel === "entry" ? (
-              select("emotion", ["☀", "☁", "☂"], journal.emotion)
-            ) : (
-              <>
-                <label>
-                  {t("topic")}
-                  {select("topic", topics, undefined, true)}
-                </label>
-                <label>
-                  {t("badge")}
-                  <select name="badge">
-                    <option value="">{t("unknown")}</option>
-                    {u?.public_type && u?.type && (
-                      <option value="type">{u.type}</option>
-                    )}
-                    {home.daily && (
-                      <option value="daily">{t("stateBadge")}</option>
-                    )}
-                  </select>
-                </label>
-              </>
-            )}
-            <button disabled={busy} className="primary">
-              {t("save")}
-            </button>
-          </form>
-        )}
+            </>
+          )}
+          {panel === "links" && (
+            <>
+              <h2>{t("shareLinks")}</h2>
+              {links.map((l, i) => (
+                <div key={i}>
+                  <p>{polls.find((p) => p.id === l.question)?.q[k]}</p>
+                  <input readOnly value={location.origin + "/?q=" + l.token} />
+                  {l.choice && (
+                    <p>
+                      {t("actual")} ·{" "}
+                      {
+                        polls.find((p) => p.id === l.question)?.options[
+                          l.choice === "a" ? 0 : 1
+                        ][k]
+                      }
+                    </p>
+                  )}
+                  {button(
+                    "revoke",
+                    () =>
+                      void work(async () => {
+                        await api("revoke", { token: l.token });
+                        setLinks(await api("links"));
+                      }),
+                  )}
+                </div>
+              ))}
+            </>
+          )}
+          {panel === "person" && (
+            <form
+              onSubmit={(e) =>
+                mutation("person", { ...form(e), id: person.id }, () =>
+                  setPanel(""),
+                )
+              }
+            >
+              <h2>{t("person")}</h2>
+              <label>
+                {t("alias")}
+                <input
+                  name="alias"
+                  defaultValue={person.alias}
+                  required
+                  maxLength={40}
+                />
+              </label>
+              <label>
+                {t("relation")}
+                {select(
+                  "relation",
+                  ["friend", "family", "partner", "colleague"],
+                  person.relation,
+                  true,
+                )}
+              </label>
+              <label>
+                {t("personality")}
+                {select("type", ["", ...types], person.type)}
+              </label>
+              <label>
+                {t("avatar")}
+                {select("avatar", ["✳", "☀", "☁", "✿"], person.avatar)}
+              </label>
+              <button disabled={busy} className="primary">
+                {t("save")}
+              </button>
+            </form>
+          )}
+          {(panel === "entry" || panel === "post") && (
+            <form
+              onSubmit={(e) =>
+                mutation(
+                  panel === "entry" ? "journal" : "post",
+                  {
+                    ...form(e),
+                    id: panel === "entry" ? journal.id : undefined,
+                  },
+                  () => setPanel(""),
+                )
+              }
+            >
+              <h2>{t(panel === "entry" ? "entry" : "story")}</h2>
+              <label>
+                {t(panel === "entry" ? "private" : "story")}
+                <textarea
+                  name="body"
+                  defaultValue={panel === "entry" ? journal.body : ""}
+                  required
+                  maxLength={800}
+                />
+              </label>
+              {panel === "entry" ? (
+                select("emotion", ["☀", "☁", "☂"], journal.emotion)
+              ) : (
+                <>
+                  <label>
+                    {t("topic")}
+                    {select("topic", topics, undefined, true)}
+                  </label>
+                  <label>
+                    {t("badge")}
+                    <select name="badge">
+                      <option value="">{t("unknown")}</option>
+                      {u?.public_type && u?.type && (
+                        <option value="type">{u.type}</option>
+                      )}
+                      {home.daily && (
+                        <option value="daily">{t("stateBadge")}</option>
+                      )}
+                    </select>
+                  </label>
+                </>
+              )}
+              <button disabled={busy} className="primary">
+                {t("save")}
+              </button>
+            </form>
+          )}
+        </div>
       </dialog>
     </>
   );
   function selectFeed() {
     return (
-      <select
-        aria-label={t("feed")}
-        value={fm}
-        onChange={(e) => setFm(e.target.value as Key)}
-      >
+      <div className="feedTabs" role="group" aria-label={t("feed")}>
         {(
           [
             "forYou",
@@ -1472,11 +1525,11 @@ export default function Studio() {
             "latest",
           ] as const
         ).map((v) => (
-          <option value={v} key={v}>
+          <button key={v} aria-pressed={fm === v} onClick={() => setFm(v)}>
             {t(v)}
-          </option>
+          </button>
         ))}
-      </select>
+      </div>
     );
   }
 }

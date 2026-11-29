@@ -7,7 +7,7 @@ import { authClient, cookieOptions } from "@/server/auth";
 import { features } from "@/config/features";
 export const runtime = "nodejs";
 const actions = new Set(
-  "home demo register logout assessment email google verify guestAnswer shared settings preferences manual daily vote person journal remove links share revoke post feed engage ai decide birthday".split(
+  "home demo register logout assessment applyAssessment email google verify guestAnswer shared settings preferences manual daily vote person journal remove links share revoke post feed engage ai decide birthday".split(
     " ",
   ),
 );

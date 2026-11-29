@@ -69,6 +69,7 @@ for (const [kind, width, height] of [
       const nav = page.locator(kind === "mobile" ? ".mobileNav" : "header nav");
       await page.goto("/");
       await expect(page.getByText("로컬 데모", { exact: true })).toBeVisible();
+      await expect(page.locator(".homeFeed .socialPost").first()).toBeVisible();
       await shot("01-today");
       await page.getByRole("button", { name: /가볍게 시작하기/ }).click();
       await expect(page.locator("dialog .choices button")).toHaveCount(2);

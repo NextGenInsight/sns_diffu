@@ -1,4 +1,51 @@
 export const copy = {
+  explorer: ["탐색 중인 여행자", "Exploring traveler"],
+  unresolved: [
+    "응답이 적거나 양쪽이 같은 축은 X로 남겨두었어요.",
+    "Dimensions with too few responses or a tie stay open as X.",
+  ],
+  provisional: ["잠정 성향 결과", "Preliminary result"],
+  answered: ["문항 응답", "answered"],
+  cardFailed: [
+    "카드 이미지를 만들 수 없어요.",
+    "The card image could not be created.",
+  ],
+  imageSaved: ["공유할 이미지를 저장했어요.", "Saved the image for sharing."],
+  shareFallback: [
+    "이미지 저장 후 공유해 주세요.",
+    "Save the image to share it.",
+  ],
+  openAxis: ["미확정", "open"],
+  moreToCompare: [
+    "비교하려면 더 많은 응답이 필요해요.",
+    "More answers are needed to compare these results.",
+  ],
+  comparisonMatches: [
+    "확정된 축은 기존 선택과 일치해요.",
+    "The resolved dimensions agree with your earlier selection.",
+  ],
+  currentProfile: ["현재 프로필", "Current profile"],
+  adaptiveTest: ["불확실한 축 더 알아보기", "Explore uncertain dimensions"],
+  appliedProfile: ["프로필에 반영됨", "Applied to profile"],
+  applyProfile: ["이 결과를 프로필에 반영", "Apply this result to my profile"],
+  shareImage: ["이미지 공유", "Share image"],
+  groupVsPerson: [
+    "등록한 성향 그룹의 통계예요. 개인의 실제 답변은 동의한 공유 링크에서 확인해요.",
+    "These are group statistics. Consented individual answers appear in your shared links.",
+  ],
+  allVotes: ["전체 응답", "All responses"],
+  selfReported: ["직접 선택한 성향", "Self-reported"],
+  thisResult: ["이번 결과", "This result"],
+  comparisonDiffers: [
+    "{axes} 축에서 기존 성향과 다른 쪽을 더 골랐어요.",
+    "Your choices leaned differently on {axes}.",
+  ],
+  devPreview: ["개발자 UI 미리보기", "Developer UI preview"],
+  progressLabel: ["검사 진행률", "Assessment progress"],
+  followUpLabel: ["맞춤 추가 검사", "Focused follow-up"],
+  postOptions: ["게시물 관리", "Post options"],
+  moreReactions: ["다른 반응", "More reactions"],
+
   failedReflection: [
     "제안을 받지 못했어요. 이용 횟수는 그대로예요. 다시 시도할 수 있어요.",
     "Your reflection did not complete. You can try again with your remaining questions.",

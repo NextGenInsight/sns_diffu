@@ -1,7 +1,13 @@
 // Each row is an original scenario. IDs and poles are independent of locale.
 export type Pair = readonly [string, string];
-const rows = [
+export const poles = ["EI", "SN", "TF", "JP"] as const;
+type Axis = (typeof poles)[number];
+const rows: Array<
+  [string, Axis, string, string, string, string, string, string]
+> = [
   [
+    "s1",
+    "EI",
     "빈 토요일 아침, 무엇부터 할까?",
     "A free Saturday morning. What first?",
     "친구에게 연락",
@@ -10,6 +16,8 @@ const rows = [
     "Walk alone",
   ],
   [
+    "s2",
+    "SN",
     "새 카페에 도착했다면?",
     "At a new café?",
     "메뉴부터 읽기",
@@ -18,6 +26,8 @@ const rows = [
     "Imagine its story",
   ],
   [
+    "s3",
+    "TF",
     "친구가 발표를 망쳤대.",
     "A friend had a rough presentation.",
     "다음 방법 찾기",
@@ -26,6 +36,8 @@ const rows = [
     "Listen first",
   ],
   [
+    "s4",
+    "JP",
     "주말 기차 여행을 간다면?",
     "Taking a weekend train trip?",
     "시간표 정하기",
@@ -34,6 +46,8 @@ const rows = [
     "Follow a whim",
   ],
   [
+    "s5",
+    "EI",
     "모임이 끝난 저녁에는?",
     "After a gathering?",
     "조금 더 수다",
@@ -42,6 +56,8 @@ const rows = [
     "A quiet ride",
   ],
   [
+    "s6",
+    "SN",
     "새 노트를 펼치면?",
     "Opening a fresh notebook?",
     "오늘 할 일",
@@ -50,6 +66,8 @@ const rows = [
     "New possibilities",
   ],
   [
+    "s7",
+    "TF",
     "공동 선물을 고를 때?",
     "Choosing a group gift?",
     "쓸모를 비교",
@@ -58,6 +76,8 @@ const rows = [
     "Recall a memory",
   ],
   [
+    "s8",
+    "JP",
     "휴가 하루가 생기면?",
     "An unexpected day off?",
     "코스를 짜기",
@@ -66,6 +86,8 @@ const rows = [
     "Decide that day",
   ],
   [
+    "s9",
+    "EI",
     "처음 간 동아리에서?",
     "At a new club?",
     "먼저 인사",
@@ -74,6 +96,8 @@ const rows = [
     "Observe first",
   ],
   [
+    "s10",
+    "SN",
     "사진 한 장을 본다면?",
     "Looking at a photograph?",
     "작은 디테일",
@@ -82,6 +106,8 @@ const rows = [
     "Imagine what follows",
   ],
   [
+    "s11",
+    "TF",
     "의견이 엇갈릴 때?",
     "When views differ?",
     "근거 정리",
@@ -90,6 +116,8 @@ const rows = [
     "Check feelings",
   ],
   [
+    "s12",
+    "JP",
     "장을 보러 갈 때?",
     "Going grocery shopping?",
     "목록 챙기기",
@@ -98,6 +126,8 @@ const rows = [
     "Browse what's fresh",
   ],
   [
+    "s13",
+    "EI",
     "긴 통화 뒤 쉬는 법은?",
     "After a long phone call?",
     "함께 간식",
@@ -106,6 +136,8 @@ const rows = [
     "Music alone",
   ],
   [
+    "s14",
+    "SN",
     "새 요리를 배운다면?",
     "Learning a recipe?",
     "계량 따라하기",
@@ -114,6 +146,8 @@ const rows = [
     "Try substitutions",
   ],
   [
+    "s15",
+    "TF",
     "동료가 도움을 청하면?",
     "A colleague asks for help.",
     "원인부터 찾기",
@@ -122,6 +156,8 @@ const rows = [
     "Hear them out",
   ],
   [
+    "s16",
+    "JP",
     "책상 정리는 언제?",
     "When to tidy your desk?",
     "정한 시간",
@@ -130,6 +166,8 @@ const rows = [
     "When inspired",
   ],
   [
+    "s17",
+    "EI",
     "점심시간에 눈이 온다면?",
     "Snow falls at lunch.",
     "같이 구경",
@@ -138,6 +176,8 @@ const rows = [
     "Watch by the window",
   ],
   [
+    "s18",
+    "SN",
     "라디오를 들을 때?",
     "Listening to radio?",
     "경험담에 집중",
@@ -146,6 +186,8 @@ const rows = [
     "Connect new ideas",
   ],
   [
+    "s19",
+    "TF",
     "팀 이름 후보가 많다면?",
     "Too many team names?",
     "기준표 만들기",
@@ -154,6 +196,8 @@ const rows = [
     "Ask what resonates",
   ],
   [
+    "s20",
+    "JP",
     "영화제에 간다면?",
     "At a film festival?",
     "예매 먼저",
@@ -162,6 +206,8 @@ const rows = [
     "Pick on arrival",
   ],
   [
+    "s21",
+    "EI",
     "약속이 취소된 저녁?",
     "An evening plan falls through.",
     "다른 친구 만나기",
@@ -170,6 +216,8 @@ const rows = [
     "Enjoy solitude",
   ],
   [
+    "s22",
+    "SN",
     "낯선 골목에서?",
     "In an unfamiliar alley?",
     "간판 관찰",
@@ -178,6 +226,8 @@ const rows = [
     "Invent its story",
   ],
   [
+    "s23",
+    "TF",
     "발표 피드백은 어떻게?",
     "Giving presentation feedback?",
     "핵심 개선점",
@@ -186,6 +236,8 @@ const rows = [
     "Say what moved you",
   ],
   [
+    "s24",
+    "JP",
     "여행 가방을 쌀 때?",
     "Packing a suitcase?",
     "미리 준비",
@@ -194,6 +246,8 @@ const rows = [
     "Pick at the last minute",
   ],
   [
+    "s25",
+    "EI",
     "새 취미를 배운다면?",
     "Starting a hobby?",
     "모임에서 배우기",
@@ -202,6 +256,8 @@ const rows = [
     "Practice alone",
   ],
   [
+    "s26",
+    "SN",
     "전시에서 끌리는 것은?",
     "At an exhibition?",
     "재료와 질감",
@@ -210,6 +266,8 @@ const rows = [
     "Symbolic meaning",
   ],
   [
+    "s27",
+    "TF",
     "길을 잃은 친구에게?",
     "A lost friend calls.",
     "경로 알려주기",
@@ -218,6 +276,8 @@ const rows = [
     "Offer reassurance",
   ],
   [
+    "s28",
+    "JP",
     "식당에 줄이 길다면?",
     "A long restaurant queue?",
     "후보 식당 확인",
@@ -226,6 +286,8 @@ const rows = [
     "Explore nearby",
   ],
   [
+    "s29",
+    "EI",
     "좋은 소식을 들으면?",
     "You hear good news.",
     "바로 나누기",
@@ -234,6 +296,8 @@ const rows = [
     "Savor it alone",
   ],
   [
+    "s30",
+    "SN",
     "설명서를 읽는다면?",
     "Reading instructions?",
     "단계별 확인",
@@ -242,6 +306,8 @@ const rows = [
     "See the big picture",
   ],
   [
+    "s31",
+    "TF",
     "모임 비용을 나눌 때?",
     "Splitting shared costs?",
     "규칙 적용",
@@ -250,6 +316,8 @@ const rows = [
     "Hear the context",
   ],
   [
+    "s32",
+    "JP",
     "마감이 다음 주라면?",
     "A deadline next week?",
     "일정 나누기",
@@ -258,6 +326,8 @@ const rows = [
     "Work in bursts",
   ],
   [
+    "s33",
+    "EI",
     "동네 축제에 가면?",
     "At a street fair?",
     "참여 부스",
@@ -266,6 +336,8 @@ const rows = [
     "Watch quietly",
   ],
   [
+    "s34",
+    "SN",
     "빈 상자를 보면?",
     "Seeing an empty box?",
     "수납에 활용",
@@ -274,6 +346,8 @@ const rows = [
     "Invent a game",
   ],
   [
+    "s35",
+    "TF",
     "새 규칙을 정할 때?",
     "Setting a new rule?",
     "일관성 확인",
@@ -282,6 +356,8 @@ const rows = [
     "Consider its impact",
   ],
   [
+    "s36",
+    "JP",
     "옷을 고르는 시점은?",
     "Choosing an outfit?",
     "전날 저녁",
@@ -290,6 +366,8 @@ const rows = [
     "Just before leaving",
   ],
   [
+    "s37",
+    "EI",
     "운동이 끝나면?",
     "After exercise?",
     "동료와 이야기",
@@ -298,6 +376,8 @@ const rows = [
     "Cool down alone",
   ],
   [
+    "s38",
+    "SN",
     "일기를 다시 읽으면?",
     "Rereading your diary?",
     "사건이 생각나",
@@ -306,6 +386,8 @@ const rows = [
     "Notice patterns",
   ],
   [
+    "s39",
+    "TF",
     "함께 살 물건은?",
     "Choosing a shared purchase?",
     "성능 비교",
@@ -314,6 +396,8 @@ const rows = [
     "Ask preferences",
   ],
   [
+    "s40",
+    "JP",
     "새 프로젝트 첫날엔?",
     "A new project begins.",
     "단계부터 적기",
@@ -322,6 +406,8 @@ const rows = [
     "Try a small experiment",
   ],
   [
+    "s41",
+    "EI",
     "낯선 도시에 도착하면?",
     "Arriving in a new city?",
     "주민과 대화",
@@ -330,6 +416,8 @@ const rows = [
     "Wander alone",
   ],
   [
+    "s42",
+    "SN",
     "정원을 본다면?",
     "In a garden?",
     "잎 모양 살피기",
@@ -338,6 +426,8 @@ const rows = [
     "Picture another season",
   ],
   [
+    "s43",
+    "TF",
     "친구가 실수했다면?",
     "A friend made a mistake.",
     "대책 함께 세우기",
@@ -346,6 +436,8 @@ const rows = [
     "Comfort them first",
   ],
   [
+    "s44",
+    "JP",
     "방을 꾸밀 때?",
     "Decorating your room?",
     "배치도 그리기",
@@ -354,6 +446,8 @@ const rows = [
     "Move and see",
   ],
   [
+    "s45",
+    "EI",
     "쉬는 시간엔 어디로?",
     "On a short break?",
     "사람 있는 곳",
@@ -362,6 +456,8 @@ const rows = [
     "Quiet stairs",
   ],
   [
+    "s46",
+    "SN",
     "음악을 처음 들으면?",
     "Hearing a new song?",
     "리듬에 귀 기울임",
@@ -370,6 +466,8 @@ const rows = [
     "Imagine a landscape",
   ],
   [
+    "s47",
+    "TF",
     "같이 세운 목표를 바꿀 때?",
     "Changing a shared goal?",
     "이유 따져보기",
@@ -378,6 +476,8 @@ const rows = [
     "Check how it feels",
   ],
   [
+    "s48",
+    "JP",
     "택배가 오는 날?",
     "Expecting a parcel?",
     "시간 확인",
@@ -386,6 +486,8 @@ const rows = [
     "See when it comes",
   ],
   [
+    "s49",
+    "EI",
     "독서 후에는?",
     "After finishing a book?",
     "감상 나누기",
@@ -394,6 +496,8 @@ const rows = [
     "Reflect privately",
   ],
   [
+    "s50",
+    "SN",
     "기념품을 고른다면?",
     "Choosing a souvenir?",
     "장소를 담은 물건",
@@ -402,6 +506,8 @@ const rows = [
     "Something symbolic",
   ],
   [
+    "s51",
+    "TF",
     "친구가 이사를 고민하면?",
     "A friend might move.",
     "조건 비교",
@@ -410,6 +516,8 @@ const rows = [
     "Listen to hopes",
   ],
   [
+    "s52",
+    "JP",
     "산책 갈림길에서는?",
     "At a fork in the trail?",
     "정한 길",
@@ -418,9 +526,9 @@ const rows = [
     "An unfamiliar path",
   ],
 ];
-export const bank = rows.map(([ko, en, ak, ae, bk, be], i) => ({
-  id: `s${i + 1}`,
-  axis: i % 4,
+export const bank = rows.map(([id, axis, ko, en, ak, ae, bk, be]) => ({
+  id,
+  axis: poles.indexOf(axis),
   q: [ko, en],
   options: [
     [ak, ae],
@@ -431,27 +539,70 @@ export const bank = rows.map(([ko, en, ak, ae, bk, be], i) => ({
     ["detail", "idea"],
     ["solve", "heart"],
     ["plan", "wander"],
-  ][i % 4],
+  ][poles.indexOf(axis)],
 }));
 export const modes = { quick: bank.slice(0, 12), deep: bank.slice(12, 52) };
 export const types = Array.from({ length: 16 }, (_, i) =>
   ["EI", "SN", "TF", "JP"].map((p, j) => p[(i >> j) & 1]).join(""),
 );
-export function score(
-  mode: keyof typeof modes,
-  answers: Record<string, string>,
+export type AssessmentMode = keyof typeof modes;
+export type Question = (typeof bank)[number];
+export type Answers = Record<string, string>;
+
+function countAxes(
+  questions: Question[],
+  answers: Answers,
+  mode: AssessmentMode,
 ) {
-  const sums = [0, 0, 0, 0];
-  for (const q of modes[mode])
-    sums[q.axis] += answers[q.id] === "a" ? 1 : answers[q.id] === "b" ? -1 : 0;
+  return poles.map((letters, axis) => {
+    const items = questions.filter((q) => q.axis === axis);
+    const left = items.filter((q) => answers[q.id] === "a").length;
+    const right = items.filter((q) => answers[q.id] === "b").length;
+    const answered = left + right;
+    const minimum = mode === "quick" ? 2 : 5;
+    const letter =
+      answered < minimum || left === right
+        ? "X"
+        : letters[left > right ? 0 : 1];
+    const leftPercent = answered ? Math.round((left * 100) / answered) : null;
+    return {
+      letters,
+      left,
+      right,
+      answered,
+      asked: items.length,
+      leftPercent,
+      rightPercent: leftPercent === null ? null : 100 - leftPercent,
+      letter,
+      uncertain:
+        letter === "X" || Math.abs(left - right) <= Math.max(1, answered * 0.2),
+    };
+  });
+}
+export function followUpQuestions(mode: AssessmentMode, answers: Answers) {
+  const axes = countAxes(modes[mode], answers, mode);
+  const pool = mode === "quick" ? modes.deep : modes.quick;
+  return axes.flatMap((axis, i) =>
+    axis.uncertain ? pool.filter((q) => q.axis === i).slice(0, 2) : [],
+  );
+}
+export function score(
+  mode: AssessmentMode,
+  answers: Answers,
+  adaptive = false,
+) {
+  const questions = adaptive
+    ? [...modes[mode], ...followUpQuestions(mode, answers)]
+    : modes[mode];
+  const axes = countAxes(questions, answers, mode);
   return {
-    type: sums
-      .map((n, i) =>
-        n === 0 ? "X" : ["EI", "SN", "TF", "JP"][i][n < 0 ? 1 : 0],
-      )
-      .join(""),
-    sums,
-    version: "1.0",
+    type: axes.map((a) => a.letter).join(""),
+    sums: axes.map((a) => a.left - a.right),
+    axes,
+    asked: questions.length,
+    answered: axes.reduce((n, a) => n + a.answered, 0),
+    adaptive,
+    version: "2.0",
   };
 }
 export const polls = [

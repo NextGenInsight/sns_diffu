@@ -4,7 +4,7 @@ import { reflect, providerAvailable } from "./reflection";
 import { z } from "zod";
 import { features as f } from "../config/features";
 import { dayKey, ageGroups } from "../config/app";
-import { modes, score, types, polls } from "../lib/bank";
+import { modes, score, followUpQuestions, types, polls } from "../lib/bank";
 import { store, type Query, type Row } from "./db";
 const id = () => randomUUID(),
   uuid = z.uuid(),
@@ -77,32 +77,66 @@ export async function service(action: string, d: Row, subject: string | null) {
       const answers = z
         .record(z.string(), z.enum(["a", "b", "skip"]))
         .parse(d.answers);
+      const adaptive = d.adaptive === true;
+      const expected = adaptive
+        ? [...modes[mode], ...followUpQuestions(mode, answers)]
+        : modes[mode];
       if (
-        Object.keys(answers).length !== modes[mode].length ||
-        modes[mode].some((x) => !answers[x.id])
+        Object.keys(answers).length !== expected.length ||
+        expected.some((q) => !answers[q.id])
       )
         fail("invalid");
-      const result = score(mode, answers);
-      if (u) {
-        const assessment = id();
-        await q(
-          "insert into assessments(id,owner,mode,version,answers,result) values($1,$2,$3,$4,$5::text::jsonb,$6::text::jsonb)",
-          [
-            assessment,
-            u.id,
-            mode,
-            result.version,
-            JSON.stringify(answers),
-            JSON.stringify(result),
-          ],
+      const result = score(mode, answers, adaptive);
+      if (!u) return result;
+      const assessment = id();
+      const [manual] = await q(
+        "select type from personality_history where owner=$1 and source='manual' order by created_at desc limit 1",
+        [u.id],
+      );
+      const report = {
+        ...result,
+        previousType: u.type,
+        selfReported: manual?.type,
+      };
+      await q(
+        "insert into assessments(id,owner,mode,version,answers,result) values($1,$2,$3,$4,$5::text::jsonb,$6::text::jsonb)",
+        [
+          assessment,
+          u.id,
+          mode,
+          result.version,
+          JSON.stringify(answers),
+          JSON.stringify(report),
+        ],
+      );
+      // The bilingual question definitions retain their original version.
+      await q(
+        "insert into assessment_answers select $1,'1.0',key,value from jsonb_each_text($2::text::jsonb)",
+        [assessment, JSON.stringify(answers)],
+      );
+      return { ...report, assessment };
+    }
+    if (action === "applyAssessment") {
+      if (!u) fail("login", 401);
+      const [record] = await q(
+        "select mode,result from assessments where id=$1 and owner=$2 and version='2.0' for update",
+        [uuid.parse(d.assessment), u.id],
+      );
+      if (!record || !types.includes(record.result.type)) fail("invalid");
+      if (!record.result.applied) {
+        await saveType(
+          q,
+          u.id,
+          record.result.type,
+          record.mode,
+          record.result.version,
         );
         await q(
-          "insert into assessment_answers select $1,$2,key,value from jsonb_each_text($3::text::jsonb)",
-          [assessment, result.version, JSON.stringify(answers)],
+          "update assessments set result=result||'{\"applied\":true}'::jsonb where id=$1 and owner=$2",
+          [d.assessment, u.id],
         );
-        await saveType(q, u.id, result.type, mode);
       }
-      return result;
+      return {};
     }
     if (action === "home") {
       if (!u)
@@ -349,6 +383,7 @@ export async function service(action: string, d: Row, subject: string | null) {
               "react",
               "comment",
               "save",
+              "unsave",
               "report",
               "follow",
               "block",
@@ -371,6 +406,12 @@ export async function service(action: string, d: Row, subject: string | null) {
               "insert into comments(id,owner,post,body) values($1,$2,$3,$4)",
               [id(), u.id, p, body.parse(d.value)],
             );
+            break;
+          case "unsave":
+            await q("delete from bookmarks where owner=$1 and post=$2", [
+              u.id,
+              p,
+            ]);
             break;
           case "save":
             await q(
@@ -420,14 +461,15 @@ async function saveType(
   owner: string,
   value: string,
   source: string,
+  version = "1.0",
 ) {
   await q(
     "insert into personality_profiles values($1,$2) on conflict(owner) do update set type=excluded.type",
     [owner, value],
   );
   await q(
-    "insert into personality_history(id,owner,type,source,version) values($1,$2,$3,$4,'1.0')",
-    [id(), owner, value, source],
+    "insert into personality_history(id,owner,type,source,version) values($1,$2,$3,$4,$5)",
+    [id(), owner, value, source, version],
   );
 }
 async function feed(q: Query, u: Row, d: Row) {
@@ -464,9 +506,9 @@ async function feed(q: Query, u: Row, d: Row) {
 from posts p join profiles a on a.id=p.owner join private_profiles v on v.id=p.owner left join personality_profiles t on t.owner=p.owner left join daily_states ds on ds.owner=p.owner and ds.day=$10
 where p.status='published' and v.adult and ($9::uuid[] is null or p.id=any($9::uuid[])) and p.created_at <= $2 and not exists(select 1 from reports where owner=$1 and post=p.id) and not exists(select 1 from connections c where (c.owner=$1 and c.target=p.owner and c.kind in ('block','mute')) or (c.owner=p.owner and c.target=$1 and c.kind='block'))
 and (case $3 when 'generation' then v.age_group=$4 and a.public_age when 'similar' then t.type=$5 and a.public_type when 'different' then t.type<>$5 and a.public_type when 'myPeople' then a.public_type and t.type in(select type from people where owner=$1) else true end) order by p.created_at desc,p.id limit 300),
-ranked as(select *,case when $3='latest' then 0 else .25*coalesce((topic in(select jsonb_array_elements_text($6::text::jsonb)))::int,0)+.20*greatest(followed,saved::int)+.15*coalesce((age_group=$4 or age_group in(select jsonb_array_elements_text($7::text::jsonb)))::int,0)+.15*coalesce((mood=(select mood from daily_states where owner=$1 and day=$10))::int,0)+.10*coalesce((type=$5 or type in(select jsonb_array_elements_text($8::text::jsonb)))::int,0)+.10/(1+extract(epoch from ($2::timestamptz-created_at))/86400)+.05*(reactions+1)/(reactions+5) end as score from candidates),
+ranked as(select *,case when $3='latest' then 0 else .25*coalesce((topic in(select jsonb_array_elements_text($6::text::jsonb)))::int,0)+.20*greatest(followed,saved::int)+.15*coalesce((case when jsonb_array_length($7::text::jsonb)>0 then age_group in(select jsonb_array_elements_text($7::text::jsonb)) else age_group=$4 end)::int,0)+.15*coalesce((mood=(select mood from daily_states where owner=$1 and day=$10))::int,0)+.10*coalesce((case when jsonb_array_length($8::text::jsonb)>0 then type in(select jsonb_array_elements_text($8::text::jsonb)) else type=$5 end)::int,0)+.10/(1+extract(epoch from ($2::timestamptz-created_at))/86400)+.05*(reactions+1)/(reactions+5) end as score from candidates),
 diverse as(select *,row_number() over(partition by owner order by score desc,created_at desc,id) as author_rank from ranked)
-select id,nickname,avatar,body,topic,case when badge_kind='daily' or visible_type is not null then badge end as badge,badge_kind,visible_age,visible_type,created_at,saved,followed,reactions,(select json_agg(c.body order by c.created_at) from comments c where c.post=diverse.id and not exists(select 1 from connections x where (x.owner=$1 and x.target=c.owner and x.kind in ('block','mute')) or (x.owner=c.owner and x.target=$1 and x.kind='block'))) as replies from diverse order by case when $3='latest' then 1 else author_rank end,score desc,created_at desc,id limit 300`,
+select id,nickname,avatar,body,topic,case when badge_kind='daily' or visible_type is not null then badge end as badge,badge_kind,visible_age,visible_type,created_at,saved,followed,reactions,(owner=$1) as own,(select kind from responses where post=diverse.id and owner=$1) as my_reaction,(select jsonb_object_agg(kind,n) from (select kind,count(*)::int as n from responses where post=diverse.id group by kind) rc) as reaction_counts,(select json_agg(c.body order by c.created_at) from comments c where c.post=diverse.id and not exists(select 1 from connections x where (x.owner=$1 and x.target=c.owner and x.kind in ('block','mute')) or (x.owner=c.owner and x.target=$1 and x.kind='block'))) as replies from diverse order by case when $3='latest' then 1 else author_rank end,score desc,created_at desc,id limit 300`,
     [
       u.id,
       before,

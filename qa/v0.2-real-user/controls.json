@@ -1,0 +1,83 @@
+{
+  "log": [
+    {
+      "i": 0,
+      "name": "controlled-ranking",
+      "ok": true,
+      "value": {
+        "before": [
+          "[합성 QA 대조군] hobby 1",
+          "[합성 QA 대조군] life 2",
+          "[합성 QA 대조군] hobby 3",
+          "[합성 QA 대조군] life 6",
+          "[합성 QA 대조군] life 4",
+          "[합성 QA 대조군] hobby 7",
+          "[합성 QA 대조군] hobby 5",
+          "[합성 QA 대조군] life 0"
+        ],
+        "after": [
+          "[합성 QA 대조군] hobby 1",
+          "[합성 QA 대조군] hobby 3",
+          "[합성 QA 대조군] life 2",
+          "[합성 QA 대조군] life 6",
+          "[합성 QA 대조군] life 4",
+          "[합성 QA 대조군] hobby 7",
+          "[합성 QA 대조군] hobby 5",
+          "[합성 QA 대조군] life 0"
+        ],
+        "unactedSameOrder": true,
+        "hidden": [
+          "[합성 QA 대조군] hobby 1",
+          "[합성 QA 대조군] life 2",
+          "[합성 QA 대조군] life 6",
+          "[합성 QA 대조군] life 4",
+          "[합성 QA 대조군] hobby 7",
+          "[합성 QA 대조군] hobby 5",
+          "[합성 QA 대조군] life 0"
+        ],
+        "pref": [
+          "[합성 QA 대조군] hobby 1",
+          "[합성 QA 대조군] hobby 7",
+          "[합성 QA 대조군] hobby 5",
+          "[합성 QA 대조군] life 2",
+          "[합성 QA 대조군] life 6",
+          "[합성 QA 대조군] life 4",
+          "[합성 QA 대조군] life 0"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "name": "additional-block",
+      "ok": true,
+      "value": true
+    },
+    {
+      "i": 1,
+      "name": "additional-report",
+      "ok": true,
+      "value": true
+    },
+    {
+      "i": "all",
+      "name": "profile-isolation",
+      "ok": true,
+      "value": [
+        "INTJ",
+        "INFP",
+        "ENTJ",
+        "ISTJ"
+      ]
+    },
+    {
+      "i": 0,
+      "name": "cold-language-and-focus",
+      "ok": true,
+      "value": {
+        "trapped": true,
+        "overflow": "hidden"
+      }
+    }
+  ],
+  "issues": []
+}

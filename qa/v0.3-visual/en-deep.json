@@ -1,0 +1,725 @@
+{
+  "results": [
+    {
+      "id": "s13",
+      "images": [
+        {
+          "src": "/images/assessments/s13-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "After a long phone call? — Share a snack"
+        },
+        {
+          "src": "/images/assessments/s13-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "After a long phone call? — Music alone"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s14",
+      "images": [
+        {
+          "src": "/images/assessments/s14-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Learning a recipe? — Measure carefully"
+        },
+        {
+          "src": "/images/assessments/s14-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Learning a recipe? — Try substitutions"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s15",
+      "images": [
+        {
+          "src": "/images/assessments/s15-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A colleague asks for help. — Trace the issue"
+        },
+        {
+          "src": "/images/assessments/s15-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A colleague asks for help. — Hear them out"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s16",
+      "images": [
+        {
+          "src": "/images/assessments/s16-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "When to tidy your desk? — At a set time"
+        },
+        {
+          "src": "/images/assessments/s16-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "When to tidy your desk? — When inspired"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s17",
+      "images": [
+        {
+          "src": "/images/assessments/s17-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Snow falls at lunch. — Invite someone out"
+        },
+        {
+          "src": "/images/assessments/s17-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Snow falls at lunch. — Watch by the window"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s18",
+      "images": [
+        {
+          "src": "/images/assessments/s18-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Listening to radio? — Follow real stories"
+        },
+        {
+          "src": "/images/assessments/s18-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Listening to radio? — Connect new ideas"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s19",
+      "images": [
+        {
+          "src": "/images/assessments/s19-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Too many team names? — Set criteria"
+        },
+        {
+          "src": "/images/assessments/s19-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Too many team names? — Ask what resonates"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s20",
+      "images": [
+        {
+          "src": "/images/assessments/s20-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At a film festival? — Book ahead"
+        },
+        {
+          "src": "/images/assessments/s20-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At a film festival? — Pick on arrival"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s21",
+      "images": [
+        {
+          "src": "/images/assessments/s21-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "An evening plan falls through. — Find another meetup"
+        },
+        {
+          "src": "/images/assessments/s21-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "An evening plan falls through. — Enjoy solitude"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s22",
+      "images": [
+        {
+          "src": "/images/assessments/s22-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "In an unfamiliar alley? — Read the signs"
+        },
+        {
+          "src": "/images/assessments/s22-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "In an unfamiliar alley? — Invent its story"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s23",
+      "images": [
+        {
+          "src": "/images/assessments/s23-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Giving presentation feedback? — Name a useful fix"
+        },
+        {
+          "src": "/images/assessments/s23-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Giving presentation feedback? — Say what moved you"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s24",
+      "images": [
+        {
+          "src": "/images/assessments/s24-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Packing a suitcase? — Pack early"
+        },
+        {
+          "src": "/images/assessments/s24-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Packing a suitcase? — Pick at the last minute"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s25",
+      "images": [
+        {
+          "src": "/images/assessments/s25-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Starting a hobby? — Learn in a group"
+        },
+        {
+          "src": "/images/assessments/s25-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Starting a hobby? — Practice alone"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s26",
+      "images": [
+        {
+          "src": "/images/assessments/s26-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At an exhibition? — Materials and textures"
+        },
+        {
+          "src": "/images/assessments/s26-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At an exhibition? — Symbolic meaning"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s27",
+      "images": [
+        {
+          "src": "/images/assessments/s27-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A lost friend calls. — Map a route"
+        },
+        {
+          "src": "/images/assessments/s27-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A lost friend calls. — Offer reassurance"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s28",
+      "images": [
+        {
+          "src": "/images/assessments/s28-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A long restaurant queue? — Check a backup"
+        },
+        {
+          "src": "/images/assessments/s28-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A long restaurant queue? — Explore nearby"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s29",
+      "images": [
+        {
+          "src": "/images/assessments/s29-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "You hear good news. — Tell someone"
+        },
+        {
+          "src": "/images/assessments/s29-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "You hear good news. — Savor it alone"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s30",
+      "images": [
+        {
+          "src": "/images/assessments/s30-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Reading instructions? — Follow each step"
+        },
+        {
+          "src": "/images/assessments/s30-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Reading instructions? — See the big picture"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s31",
+      "images": [
+        {
+          "src": "/images/assessments/s31-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Splitting shared costs? — Apply the rule"
+        },
+        {
+          "src": "/images/assessments/s31-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Splitting shared costs? — Hear the context"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s32",
+      "images": [
+        {
+          "src": "/images/assessments/s32-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A deadline next week? — Set milestones"
+        },
+        {
+          "src": "/images/assessments/s32-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A deadline next week? — Work in bursts"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s33",
+      "images": [
+        {
+          "src": "/images/assessments/s33-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At a street fair? — Join an activity"
+        },
+        {
+          "src": "/images/assessments/s33-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At a street fair? — Watch quietly"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s34",
+      "images": [
+        {
+          "src": "/images/assessments/s34-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Seeing an empty box? — Use it for storage"
+        },
+        {
+          "src": "/images/assessments/s34-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Seeing an empty box? — Invent a game"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s35",
+      "images": [
+        {
+          "src": "/images/assessments/s35-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Setting a new rule? — Check consistency"
+        },
+        {
+          "src": "/images/assessments/s35-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Setting a new rule? — Consider its impact"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s36",
+      "images": [
+        {
+          "src": "/images/assessments/s36-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Choosing an outfit? — The evening before"
+        },
+        {
+          "src": "/images/assessments/s36-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Choosing an outfit? — Just before leaving"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s37",
+      "images": [
+        {
+          "src": "/images/assessments/s37-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "After exercise? — Talk with teammates"
+        },
+        {
+          "src": "/images/assessments/s37-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "After exercise? — Cool down alone"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s38",
+      "images": [
+        {
+          "src": "/images/assessments/s38-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Rereading your diary? — Recall events"
+        },
+        {
+          "src": "/images/assessments/s38-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Rereading your diary? — Notice patterns"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s39",
+      "images": [
+        {
+          "src": "/images/assessments/s39-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Choosing a shared purchase? — Compare performance"
+        },
+        {
+          "src": "/images/assessments/s39-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Choosing a shared purchase? — Ask preferences"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s40",
+      "images": [
+        {
+          "src": "/images/assessments/s40-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A new project begins. — Outline the steps"
+        },
+        {
+          "src": "/images/assessments/s40-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A new project begins. — Try a small experiment"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s41",
+      "images": [
+        {
+          "src": "/images/assessments/s41-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Arriving in a new city? — Talk to locals"
+        },
+        {
+          "src": "/images/assessments/s41-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Arriving in a new city? — Wander alone"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s42",
+      "images": [
+        {
+          "src": "/images/assessments/s42-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "In a garden? — Study leaf shapes"
+        },
+        {
+          "src": "/images/assessments/s42-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "In a garden? — Picture another season"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s43",
+      "images": [
+        {
+          "src": "/images/assessments/s43-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A friend made a mistake. — Work out a solution"
+        },
+        {
+          "src": "/images/assessments/s43-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A friend made a mistake. — Comfort them first"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s44",
+      "images": [
+        {
+          "src": "/images/assessments/s44-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Decorating your room? — Sketch a layout"
+        },
+        {
+          "src": "/images/assessments/s44-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Decorating your room? — Move and see"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s45",
+      "images": [
+        {
+          "src": "/images/assessments/s45-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "On a short break? — A lively corner"
+        },
+        {
+          "src": "/images/assessments/s45-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "On a short break? — Quiet stairs"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s46",
+      "images": [
+        {
+          "src": "/images/assessments/s46-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Hearing a new song? — Hear the rhythm"
+        },
+        {
+          "src": "/images/assessments/s46-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Hearing a new song? — Imagine a landscape"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s47",
+      "images": [
+        {
+          "src": "/images/assessments/s47-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Changing a shared goal? — Weigh the reasons"
+        },
+        {
+          "src": "/images/assessments/s47-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Changing a shared goal? — Check how it feels"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s48",
+      "images": [
+        {
+          "src": "/images/assessments/s48-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Expecting a parcel? — Check the schedule"
+        },
+        {
+          "src": "/images/assessments/s48-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Expecting a parcel? — See when it comes"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s49",
+      "images": [
+        {
+          "src": "/images/assessments/s49-a.webp",
+          "pixels": 440,
+          "width": 218,
+          "alt": "After finishing a book? — Discuss impressions"
+        },
+        {
+          "src": "/images/assessments/s49-b.webp",
+          "pixels": 439,
+          "width": 218,
+          "alt": "After finishing a book? — Reflect privately"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s50",
+      "images": [
+        {
+          "src": "/images/assessments/s50-a.webp",
+          "pixels": 440,
+          "width": 218,
+          "alt": "Choosing a souvenir? — Something from the place"
+        },
+        {
+          "src": "/images/assessments/s50-b.webp",
+          "pixels": 439,
+          "width": 218,
+          "alt": "Choosing a souvenir? — Something symbolic"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s51",
+      "images": [
+        {
+          "src": "/images/assessments/s51-a.webp",
+          "pixels": 440,
+          "width": 218,
+          "alt": "A friend might move. — Compare conditions"
+        },
+        {
+          "src": "/images/assessments/s51-b.webp",
+          "pixels": 439,
+          "width": 218,
+          "alt": "A friend might move. — Listen to hopes"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s52",
+      "images": [
+        {
+          "src": "/images/assessments/s52-a.webp",
+          "pixels": 440,
+          "width": 218,
+          "alt": "At a fork in the trail? — The planned route"
+        },
+        {
+          "src": "/images/assessments/s52-b.webp",
+          "pixels": 439,
+          "width": 218,
+          "alt": "At a fork in the trail? — An unfamiliar path"
+        }
+      ],
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,360 @@
+{
+  "log": [
+    {
+      "i": "all",
+      "name": "ranking",
+      "ok": true,
+      "value": [
+        [
+          "[합성 QA] GPT_테스터 이야기 3",
+          "[합성 QA] Alex_QA 이야기 3",
+          "[합성 QA] Nova_QA 이야기 3",
+          "[합성 QA] Luna_QA 이야기 3",
+          "[합성 QA] GPT_테스터 이야기 2",
+          "[합성 QA] Alex_QA 이야기 2",
+          "[합성 QA] Nova_QA 이야기 2",
+          "[합성 QA] Luna_QA 이야기 2",
+          "[합성 QA] GPT_테스터 이야기 1",
+          "[합성 QA] Alex_QA 이야기 1",
+          "[합성 QA] Nova_QA 이야기 1",
+          "[합성 QA] Luna_QA 이야기 1"
+        ],
+        [
+          "[합성 QA] Luna_QA 이야기 3",
+          "[합성 QA] Nova_QA 이야기 3",
+          "[합성 QA] Alex_QA 이야기 3",
+          "[합성 QA] GPT_테스터 이야기 3",
+          "[합성 QA] Luna_QA 이야기 2",
+          "[합성 QA] Nova_QA 이야기 2",
+          "[합성 QA] Alex_QA 이야기 2",
+          "[합성 QA] GPT_테스터 이야기 2",
+          "[합성 QA] Luna_QA 이야기 1",
+          "[합성 QA] Nova_QA 이야기 1",
+          "[합성 QA] Alex_QA 이야기 1",
+          "[합성 QA] GPT_테스터 이야기 1"
+        ],
+        [
+          "[합성 QA] Alex_QA 이야기 3",
+          "[합성 QA] GPT_테스터 이야기 3",
+          "[합성 QA] Nova_QA 이야기 3",
+          "[합성 QA] Luna_QA 이야기 3",
+          "[합성 QA] Alex_QA 이야기 2",
+          "[합성 QA] GPT_테스터 이야기 2",
+          "[합성 QA] Luna_QA 이야기 2",
+          "[합성 QA] Nova_QA 이야기 2",
+          "[합성 QA] Alex_QA 이야기 1",
+          "[합성 QA] GPT_테스터 이야기 1",
+          "[합성 QA] Luna_QA 이야기 1",
+          "[합성 QA] Nova_QA 이야기 1"
+        ],
+        [
+          "[합성 QA] Nova_QA 이야기 3",
+          "[합성 QA] GPT_테스터 이야기 3",
+          "[합성 QA] Luna_QA 이야기 3",
+          "[합성 QA] Alex_QA 이야기 3",
+          "[합성 QA] Nova_QA 이야기 2",
+          "[합성 QA] GPT_테스터 이야기 2",
+          "[합성 QA] Luna_QA 이야기 2",
+          "[합성 QA] Alex_QA 이야기 2",
+          "[합성 QA] Nova_QA 이야기 1",
+          "[합성 QA] GPT_테스터 이야기 1",
+          "[합성 QA] Luna_QA 이야기 1",
+          "[합성 QA] Alex_QA 이야기 1"
+        ]
+      ]
+    },
+    {
+      "i": 0,
+      "name": "behavior",
+      "ok": true,
+      "value": {
+        "before": [
+          "[합성 QA] GPT_테스터 이야기 3",
+          "[합성 QA] Alex_QA 이야기 3",
+          "[합성 QA] Nova_QA 이야기 3",
+          "[합성 QA] Luna_QA 이야기 3",
+          "[합성 QA] GPT_테스터 이야기 2",
+          "[합성 QA] Alex_QA 이야기 2",
+          "[합성 QA] Nova_QA 이야기 2",
+          "[합성 QA] Luna_QA 이야기 2",
+          "[합성 QA] GPT_테스터 이야기 1",
+          "[합성 QA] Alex_QA 이야기 1",
+          "[합성 QA] Nova_QA 이야기 1",
+          "[합성 QA] Luna_QA 이야기 1"
+        ],
+        "after": [
+          "[합성 QA] GPT_테스터 이야기 3",
+          "[합성 QA] Nova_QA 이야기 2",
+          "[합성 QA] Alex_QA 이야기 3",
+          "[합성 QA] Luna_QA 이야기 3",
+          "[합성 QA] GPT_테스터 이야기 2",
+          "[합성 QA] Nova_QA 이야기 1",
+          "[합성 QA] Alex_QA 이야기 2",
+          "[합성 QA] Luna_QA 이야기 2",
+          "[합성 QA] GPT_테스터 이야기 1",
+          "[합성 QA] Alex_QA 이야기 1",
+          "[합성 QA] Nova_QA 이야기 3",
+          "[합성 QA] Luna_QA 이야기 1"
+        ],
+        "unseen": "Nova_QA 이야기 3"
+      }
+    },
+    {
+      "i": 0,
+      "name": "social",
+      "ok": true,
+      "value": "Luna_QA 이야기 3"
+    },
+    {
+      "i": 0,
+      "name": "filters",
+      "ok": false,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "i": 0,
+      "name": "private",
+      "ok": true,
+      "value": {
+        "journals": 1,
+        "people": 1,
+        "remaining": 0
+      }
+    },
+    {
+      "i": 1,
+      "name": "social",
+      "ok": true,
+      "value": "Alex_QA 이야기 3"
+    },
+    {
+      "i": 1,
+      "name": "filters",
+      "ok": false,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "i": 1,
+      "name": "private",
+      "ok": true,
+      "value": {
+        "journals": 1,
+        "people": 1,
+        "remaining": 0
+      }
+    },
+    {
+      "i": 2,
+      "name": "social",
+      "ok": true,
+      "value": "Nova_QA 이야기 3"
+    },
+    {
+      "i": 2,
+      "name": "filters",
+      "ok": false,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "i": 2,
+      "name": "private",
+      "ok": true,
+      "value": {
+        "journals": 1,
+        "people": 1,
+        "remaining": 0
+      }
+    },
+    {
+      "i": 3,
+      "name": "social",
+      "ok": true,
+      "value": "GPT_테스터 이야기 3"
+    },
+    {
+      "i": 3,
+      "name": "filters",
+      "ok": false,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "i": 3,
+      "name": "private",
+      "ok": true,
+      "value": {
+        "journals": 1,
+        "people": 1,
+        "remaining": 0
+      }
+    },
+    {
+      "i": 0,
+      "name": "public-fields",
+      "ok": true,
+      "value": {
+        "keys": [
+          "user",
+          "authenticated",
+          "aiAvailable",
+          "demo"
+        ],
+        "fields": [
+          "id",
+          "nickname",
+          "avatar",
+          "body",
+          "topic",
+          "badge",
+          "badge_kind",
+          "visible_age",
+          "visible_type",
+          "created_at",
+          "saved",
+          "followed",
+          "reactions",
+          "own",
+          "my_reaction",
+          "reaction_counts",
+          "replies"
+        ]
+      }
+    },
+    {
+      "i": "all",
+      "name": "published",
+      "ok": true
+    },
+    {
+      "i": 0,
+      "name": "cohort29",
+      "ok": true,
+      "value": {
+        "total": 30,
+        "estj": null
+      }
+    },
+    {
+      "i": 1,
+      "name": "cohort30-vote",
+      "ok": true,
+      "value": "b"
+    },
+    {
+      "i": 0,
+      "name": "poll-share",
+      "ok": true,
+      "value": {
+        "receiver": "Luna_QA",
+        "answer": "b",
+        "attributedFields": [
+          "token",
+          "question",
+          "expires",
+          "choice"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "name": "poll-share",
+      "ok": true,
+      "value": {
+        "receiver": "Alex_QA",
+        "answer": "a",
+        "attributedFields": [
+          "token",
+          "question",
+          "expires",
+          "choice"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "name": "poll-share",
+      "ok": true,
+      "value": {
+        "receiver": "Nova_QA",
+        "answer": "b",
+        "attributedFields": [
+          "token",
+          "question",
+          "expires",
+          "choice"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "name": "poll-share",
+      "ok": true,
+      "value": {
+        "receiver": "GPT_테스터",
+        "answer": "a",
+        "attributedFields": [
+          "token",
+          "question",
+          "expires",
+          "choice"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "name": "duplicates-concurrent",
+      "ok": true,
+      "value": {
+        "requests": 12,
+        "mineAfterChange": "a",
+        "initialTotal": 1
+      }
+    },
+    {
+      "i": 0,
+      "name": "expired-quota",
+      "ok": true,
+      "value": {
+        "expired": {
+          "status": 404,
+          "data": {
+            "error": "expired"
+          }
+        },
+        "quota": {
+          "status": 429,
+          "data": {
+            "error": "limit"
+          }
+        }
+      }
+    },
+    {
+      "i": "all",
+      "name": "moderation",
+      "ok": false,
+      "error": "TimeoutError: locator.click: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.socialPost').filter({ has: locator('.postHead b').filter({ hasText: 'Alex_QA [합성 QA]' }) }).first().getByRole('button', { name: '숨기기', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button>숨기기</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n"
+    }
+  ],
+  "issues": [
+    [
+      1,
+      "console",
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ],
+    [
+      2,
+      "console",
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ],
+    [
+      3,
+      "console",
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ],
+    [
+      0,
+      "console",
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ]
+  ]
+}

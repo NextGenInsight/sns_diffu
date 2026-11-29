@@ -1,7 +1,8 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { features } from "@/config/features";
-import { types } from "@/lib/bank";
+import { isPrivateNetworkHost } from "@/server/local-network";
+import { types, polls } from "@/lib/bank";
 import { ageGroups } from "@/config/app";
 import { Insight } from "@/components/Insight";
 import { PreviewPost } from "./post";
@@ -13,7 +14,7 @@ export default async function Preview({
 }) {
   if (process.env.NODE_ENV !== "development" || !features.demo) notFound();
   const host = (await headers()).get("host") || "";
-  if (!/^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(host)) notFound();
+  if (!isPrivateNetworkHost(host)) notFound();
   const k = (await searchParams).lang === "en" ? 1 : 0;
   // Read-only, synthetic fixtures. This route has no database or API calls.
   const series = types.map((type, i) => ({
@@ -57,6 +58,7 @@ export default async function Preview({
             : "A · 혼자 충전　B · 친구 만나기"}
         </p>
         <Insight
+          poll={polls.find((p) => p.id === "dayoff")!}
           k={k}
           people={[{ alias: k ? "Walking buddy" : "산책 친구", type: "INFP" }]}
           vote={{

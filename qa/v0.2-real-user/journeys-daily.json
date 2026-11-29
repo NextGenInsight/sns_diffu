@@ -1,0 +1,49 @@
+{
+  "log": [
+    {
+      "i": 3,
+      "name": "daily",
+      "ok": true,
+      "value": {
+        "width": 1440,
+        "document": 1425,
+        "broken": 0,
+        "smallestButtonFont": 13
+      }
+    },
+    {
+      "i": 1,
+      "name": "daily",
+      "ok": true,
+      "value": {
+        "width": 390,
+        "document": 375,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 0,
+      "name": "daily",
+      "ok": true,
+      "value": {
+        "width": 360,
+        "document": 345,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 2,
+      "name": "daily",
+      "ok": true,
+      "value": {
+        "width": 430,
+        "document": 415,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    }
+  ],
+  "issues": []
+}

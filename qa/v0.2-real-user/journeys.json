@@ -1,0 +1,281 @@
+{
+  "log": [
+    {
+      "i": 3,
+      "name": "signup",
+      "ok": true,
+      "value": "Nova_QA [합성 QA]"
+    },
+    {
+      "i": 0,
+      "name": "signup",
+      "ok": true,
+      "value": "GPT_테스터 [합성 QA]"
+    },
+    {
+      "i": 2,
+      "name": "signup",
+      "ok": true,
+      "value": "Alex_QA [합성 QA]"
+    },
+    {
+      "i": 1,
+      "name": "signup",
+      "ok": true,
+      "value": "Luna_QA [합성 QA]"
+    },
+    {
+      "i": 0,
+      "name": "quick-adaptive",
+      "ok": true,
+      "value": "INTJ"
+    },
+    {
+      "i": 1,
+      "name": "quick-adaptive",
+      "ok": true,
+      "value": "INFP"
+    },
+    {
+      "i": 2,
+      "name": "quick-adaptive",
+      "ok": true,
+      "value": "ENTJ"
+    },
+    {
+      "i": 3,
+      "name": "quick-adaptive",
+      "ok": true,
+      "value": "ISTJ"
+    },
+    {
+      "i": 0,
+      "name": "deep",
+      "ok": true,
+      "value": "INTJ"
+    },
+    {
+      "i": 3,
+      "name": "deep",
+      "ok": true,
+      "value": "ISTJ"
+    },
+    {
+      "i": 2,
+      "name": "deep",
+      "ok": true,
+      "value": "ENTJ"
+    },
+    {
+      "i": 1,
+      "name": "deep",
+      "ok": true,
+      "value": "INFP"
+    },
+    {
+      "i": 0,
+      "name": "daily",
+      "ok": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('해볼 일', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('해볼 일', { exact: true }) with timeout 5000ms\n  - waiting for getByText('해볼 일', { exact: true })\n"
+    },
+    {
+      "i": 3,
+      "name": "daily",
+      "ok": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('해볼 일', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('해볼 일', { exact: true }) with timeout 5000ms\n  - waiting for getByText('해볼 일', { exact: true })\n"
+    },
+    {
+      "i": 2,
+      "name": "daily",
+      "ok": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('해볼 일', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('해볼 일', { exact: true }) with timeout 5000ms\n  - waiting for getByText('해볼 일', { exact: true })\n"
+    },
+    {
+      "i": 1,
+      "name": "daily",
+      "ok": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('해볼 일', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('해볼 일', { exact: true }) with timeout 5000ms\n  - waiting for getByText('해볼 일', { exact: true })\n"
+    },
+    {
+      "i": 0,
+      "name": "people",
+      "ok": true,
+      "value": {
+        "width": 360,
+        "document": 345,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 2,
+      "name": "people",
+      "ok": true,
+      "value": {
+        "width": 430,
+        "document": 415,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 3,
+      "name": "people",
+      "ok": true,
+      "value": {
+        "width": 1440,
+        "document": 1425,
+        "broken": 0,
+        "smallestButtonFont": 15
+      }
+    },
+    {
+      "i": 1,
+      "name": "people",
+      "ok": true,
+      "value": {
+        "width": 390,
+        "document": 375,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 0,
+      "name": "journal",
+      "ok": true,
+      "value": {
+        "width": 360,
+        "document": 345,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 2,
+      "name": "journal",
+      "ok": true,
+      "value": {
+        "width": 430,
+        "document": 415,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 3,
+      "name": "journal",
+      "ok": true,
+      "value": {
+        "width": 1440,
+        "document": 1425,
+        "broken": 0,
+        "smallestButtonFont": 15
+      }
+    },
+    {
+      "i": 1,
+      "name": "journal",
+      "ok": true,
+      "value": {
+        "width": 390,
+        "document": 375,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 0,
+      "name": "post",
+      "ok": true,
+      "value": {
+        "width": 360,
+        "document": 345,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 2,
+      "name": "post",
+      "ok": true,
+      "value": {
+        "width": 430,
+        "document": 415,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 1,
+      "name": "post",
+      "ok": true,
+      "value": {
+        "width": 390,
+        "document": 375,
+        "broken": 0,
+        "smallestButtonFont": 11
+      }
+    },
+    {
+      "i": 3,
+      "name": "post",
+      "ok": true,
+      "value": {
+        "width": 1440,
+        "document": 1425,
+        "broken": 0,
+        "smallestButtonFont": 13
+      }
+    },
+    {
+      "i": 3,
+      "name": "ai",
+      "ok": true,
+      "value": 0
+    },
+    {
+      "i": 2,
+      "name": "ai",
+      "ok": true,
+      "value": 0
+    },
+    {
+      "i": 0,
+      "name": "ai",
+      "ok": true,
+      "value": 0
+    },
+    {
+      "i": 3,
+      "name": "locale",
+      "ok": true,
+      "value": "Nova_QA [합성 QA]"
+    },
+    {
+      "i": 2,
+      "name": "locale",
+      "ok": true,
+      "value": "Alex_QA [합성 QA]"
+    },
+    {
+      "i": 0,
+      "name": "locale",
+      "ok": true,
+      "value": "GPT_테스터 [합성 QA]"
+    },
+    {
+      "i": 1,
+      "name": "ai",
+      "ok": false,
+      "error": "TimeoutError: locator.fill: Timeout 6500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('textarea')\u001b[22m\n"
+    },
+    {
+      "i": 1,
+      "name": "locale",
+      "ok": true,
+      "value": "Luna_QA [합성 QA]"
+    }
+  ],
+  "issues": []
+}

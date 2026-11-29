@@ -1,0 +1,221 @@
+{
+  "results": [
+    {
+      "id": "s1",
+      "images": [
+        {
+          "src": "/images/assessments/s1-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A free Saturday morning. What first? — Call a friend"
+        },
+        {
+          "src": "/images/assessments/s1-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A free Saturday morning. What first? — Walk alone"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s2",
+      "images": [
+        {
+          "src": "/images/assessments/s2-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At a new café? — Read the menu"
+        },
+        {
+          "src": "/images/assessments/s2-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At a new café? — Imagine its story"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s3",
+      "images": [
+        {
+          "src": "/images/assessments/s3-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A friend had a rough presentation. — Find a next step"
+        },
+        {
+          "src": "/images/assessments/s3-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "A friend had a rough presentation. — Listen first"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s4",
+      "images": [
+        {
+          "src": "/images/assessments/s4-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Taking a weekend train trip? — Plan the timetable"
+        },
+        {
+          "src": "/images/assessments/s4-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Taking a weekend train trip? — Follow a whim"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s5",
+      "images": [
+        {
+          "src": "/images/assessments/s5-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "After a gathering? — Keep chatting"
+        },
+        {
+          "src": "/images/assessments/s5-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "After a gathering? — A quiet ride"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s6",
+      "images": [
+        {
+          "src": "/images/assessments/s6-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Opening a fresh notebook? — Today's tasks"
+        },
+        {
+          "src": "/images/assessments/s6-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Opening a fresh notebook? — New possibilities"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s7",
+      "images": [
+        {
+          "src": "/images/assessments/s7-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Choosing a group gift? — Compare usefulness"
+        },
+        {
+          "src": "/images/assessments/s7-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Choosing a group gift? — Recall a memory"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s8",
+      "images": [
+        {
+          "src": "/images/assessments/s8-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "An unexpected day off? — Make an itinerary"
+        },
+        {
+          "src": "/images/assessments/s8-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "An unexpected day off? — Decide that day"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s9",
+      "images": [
+        {
+          "src": "/images/assessments/s9-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At a new club? — Start introductions"
+        },
+        {
+          "src": "/images/assessments/s9-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "At a new club? — Observe first"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s10",
+      "images": [
+        {
+          "src": "/images/assessments/s10-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Looking at a photograph? — Notice details"
+        },
+        {
+          "src": "/images/assessments/s10-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Looking at a photograph? — Imagine what follows"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s11",
+      "images": [
+        {
+          "src": "/images/assessments/s11-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "When views differ? — Lay out reasons"
+        },
+        {
+          "src": "/images/assessments/s11-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "When views differ? — Check feelings"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s12",
+      "images": [
+        {
+          "src": "/images/assessments/s12-a.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Going grocery shopping? — Bring a list"
+        },
+        {
+          "src": "/images/assessments/s12-b.webp",
+          "pixels": 358,
+          "width": 218,
+          "alt": "Going grocery shopping? — Browse what's fresh"
+        }
+      ],
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

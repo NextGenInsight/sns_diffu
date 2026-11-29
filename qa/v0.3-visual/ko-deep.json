@@ -1,0 +1,725 @@
+{
+  "results": [
+    {
+      "id": "s13",
+      "images": [
+        {
+          "src": "/images/assessments/s13-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "긴 통화 뒤 쉬는 법은? — 함께 간식"
+        },
+        {
+          "src": "/images/assessments/s13-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "긴 통화 뒤 쉬는 법은? — 혼자 음악"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s14",
+      "images": [
+        {
+          "src": "/images/assessments/s14-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "새 요리를 배운다면? — 계량 따라하기"
+        },
+        {
+          "src": "/images/assessments/s14-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "새 요리를 배운다면? — 재료 바꿔보기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s15",
+      "images": [
+        {
+          "src": "/images/assessments/s15-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "동료가 도움을 청하면? — 원인부터 찾기"
+        },
+        {
+          "src": "/images/assessments/s15-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "동료가 도움을 청하면? — 어려움 들어주기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s16",
+      "images": [
+        {
+          "src": "/images/assessments/s16-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "책상 정리는 언제? — 정한 시간"
+        },
+        {
+          "src": "/images/assessments/s16-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "책상 정리는 언제? — 생각날 때"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s17",
+      "images": [
+        {
+          "src": "/images/assessments/s17-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "점심시간에 눈이 온다면? — 같이 구경"
+        },
+        {
+          "src": "/images/assessments/s17-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "점심시간에 눈이 온다면? — 창가에서 감상"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s18",
+      "images": [
+        {
+          "src": "/images/assessments/s18-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "라디오를 들을 때? — 경험담에 집중"
+        },
+        {
+          "src": "/images/assessments/s18-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "라디오를 들을 때? — 새 주제 연결"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s19",
+      "images": [
+        {
+          "src": "/images/assessments/s19-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "팀 이름 후보가 많다면? — 기준표 만들기"
+        },
+        {
+          "src": "/images/assessments/s19-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "팀 이름 후보가 많다면? — 애착 가는 이름"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s20",
+      "images": [
+        {
+          "src": "/images/assessments/s20-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "영화제에 간다면? — 예매 먼저"
+        },
+        {
+          "src": "/images/assessments/s20-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "영화제에 간다면? — 현장 선택"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s21",
+      "images": [
+        {
+          "src": "/images/assessments/s21-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "약속이 취소된 저녁? — 다른 친구 만나기"
+        },
+        {
+          "src": "/images/assessments/s21-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "약속이 취소된 저녁? — 혼자만의 저녁"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s22",
+      "images": [
+        {
+          "src": "/images/assessments/s22-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "낯선 골목에서? — 간판 관찰"
+        },
+        {
+          "src": "/images/assessments/s22-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "낯선 골목에서? — 이야기 떠올리기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s23",
+      "images": [
+        {
+          "src": "/images/assessments/s23-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "발표 피드백은 어떻게? — 핵심 개선점"
+        },
+        {
+          "src": "/images/assessments/s23-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "발표 피드백은 어떻게? — 힘이 된 부분"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s24",
+      "images": [
+        {
+          "src": "/images/assessments/s24-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "여행 가방을 쌀 때? — 미리 준비"
+        },
+        {
+          "src": "/images/assessments/s24-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "여행 가방을 쌀 때? — 직전에 선택"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s25",
+      "images": [
+        {
+          "src": "/images/assessments/s25-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "새 취미를 배운다면? — 모임에서 배우기"
+        },
+        {
+          "src": "/images/assessments/s25-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "새 취미를 배운다면? — 혼자 연습"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s26",
+      "images": [
+        {
+          "src": "/images/assessments/s26-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "전시에서 끌리는 것은? — 재료와 질감"
+        },
+        {
+          "src": "/images/assessments/s26-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "전시에서 끌리는 것은? — 작품의 상징"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s27",
+      "images": [
+        {
+          "src": "/images/assessments/s27-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "길을 잃은 친구에게? — 경로 알려주기"
+        },
+        {
+          "src": "/images/assessments/s27-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "길을 잃은 친구에게? — 안심시켜주기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s28",
+      "images": [
+        {
+          "src": "/images/assessments/s28-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "식당에 줄이 길다면? — 후보 식당 확인"
+        },
+        {
+          "src": "/images/assessments/s28-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "식당에 줄이 길다면? — 근처 둘러보기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s29",
+      "images": [
+        {
+          "src": "/images/assessments/s29-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "좋은 소식을 들으면? — 바로 나누기"
+        },
+        {
+          "src": "/images/assessments/s29-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "좋은 소식을 들으면? — 잠시 음미"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s30",
+      "images": [
+        {
+          "src": "/images/assessments/s30-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "설명서를 읽는다면? — 단계별 확인"
+        },
+        {
+          "src": "/images/assessments/s30-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "설명서를 읽는다면? — 전체 구조 파악"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s31",
+      "images": [
+        {
+          "src": "/images/assessments/s31-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "모임 비용을 나눌 때? — 규칙 적용"
+        },
+        {
+          "src": "/images/assessments/s31-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "모임 비용을 나눌 때? — 사정 들어보기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s32",
+      "images": [
+        {
+          "src": "/images/assessments/s32-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "마감이 다음 주라면? — 일정 나누기"
+        },
+        {
+          "src": "/images/assessments/s32-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "마감이 다음 주라면? — 몰입할 때 하기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s33",
+      "images": [
+        {
+          "src": "/images/assessments/s33-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "동네 축제에 가면? — 참여 부스"
+        },
+        {
+          "src": "/images/assessments/s33-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "동네 축제에 가면? — 구경하는 자리"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s34",
+      "images": [
+        {
+          "src": "/images/assessments/s34-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "빈 상자를 보면? — 수납에 활용"
+        },
+        {
+          "src": "/images/assessments/s34-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "빈 상자를 보면? — 새 놀이 구상"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s35",
+      "images": [
+        {
+          "src": "/images/assessments/s35-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "새 규칙을 정할 때? — 일관성 확인"
+        },
+        {
+          "src": "/images/assessments/s35-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "새 규칙을 정할 때? — 누가 불편할지"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s36",
+      "images": [
+        {
+          "src": "/images/assessments/s36-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "옷을 고르는 시점은? — 전날 저녁"
+        },
+        {
+          "src": "/images/assessments/s36-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "옷을 고르는 시점은? — 나가기 직전"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s37",
+      "images": [
+        {
+          "src": "/images/assessments/s37-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "운동이 끝나면? — 동료와 이야기"
+        },
+        {
+          "src": "/images/assessments/s37-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "운동이 끝나면? — 혼자 쿨다운"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s38",
+      "images": [
+        {
+          "src": "/images/assessments/s38-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "일기를 다시 읽으면? — 사건이 생각나"
+        },
+        {
+          "src": "/images/assessments/s38-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "일기를 다시 읽으면? — 패턴이 보여"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s39",
+      "images": [
+        {
+          "src": "/images/assessments/s39-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "함께 살 물건은? — 성능 비교"
+        },
+        {
+          "src": "/images/assessments/s39-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "함께 살 물건은? — 취향 물어보기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s40",
+      "images": [
+        {
+          "src": "/images/assessments/s40-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "새 프로젝트 첫날엔? — 단계부터 적기"
+        },
+        {
+          "src": "/images/assessments/s40-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "새 프로젝트 첫날엔? — 작게 시도"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s41",
+      "images": [
+        {
+          "src": "/images/assessments/s41-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "낯선 도시에 도착하면? — 주민과 대화"
+        },
+        {
+          "src": "/images/assessments/s41-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "낯선 도시에 도착하면? — 혼자 동네 걷기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s42",
+      "images": [
+        {
+          "src": "/images/assessments/s42-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "정원을 본다면? — 잎 모양 살피기"
+        },
+        {
+          "src": "/images/assessments/s42-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "정원을 본다면? — 계절 변화 상상"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s43",
+      "images": [
+        {
+          "src": "/images/assessments/s43-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "친구가 실수했다면? — 대책 함께 세우기"
+        },
+        {
+          "src": "/images/assessments/s43-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "친구가 실수했다면? — 먼저 다독이기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s44",
+      "images": [
+        {
+          "src": "/images/assessments/s44-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "방을 꾸밀 때? — 배치도 그리기"
+        },
+        {
+          "src": "/images/assessments/s44-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "방을 꾸밀 때? — 옮기며 고르기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s45",
+      "images": [
+        {
+          "src": "/images/assessments/s45-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "쉬는 시간엔 어디로? — 사람 있는 곳"
+        },
+        {
+          "src": "/images/assessments/s45-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "쉬는 시간엔 어디로? — 조용한 계단"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s46",
+      "images": [
+        {
+          "src": "/images/assessments/s46-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "음악을 처음 들으면? — 리듬에 귀 기울임"
+        },
+        {
+          "src": "/images/assessments/s46-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "음악을 처음 들으면? — 풍경을 상상"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s47",
+      "images": [
+        {
+          "src": "/images/assessments/s47-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "같이 세운 목표를 바꿀 때? — 이유 따져보기"
+        },
+        {
+          "src": "/images/assessments/s47-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "같이 세운 목표를 바꿀 때? — 서로 마음 확인"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s48",
+      "images": [
+        {
+          "src": "/images/assessments/s48-a.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "택배가 오는 날? — 시간 확인"
+        },
+        {
+          "src": "/images/assessments/s48-b.webp",
+          "pixels": 358,
+          "width": 146,
+          "alt": "택배가 오는 날? — 오는 대로 받기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s49",
+      "images": [
+        {
+          "src": "/images/assessments/s49-a.webp",
+          "pixels": 440,
+          "width": 146,
+          "alt": "독서 후에는? — 감상 나누기"
+        },
+        {
+          "src": "/images/assessments/s49-b.webp",
+          "pixels": 439,
+          "width": 146,
+          "alt": "독서 후에는? — 혼자 되새김"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s50",
+      "images": [
+        {
+          "src": "/images/assessments/s50-a.webp",
+          "pixels": 440,
+          "width": 146,
+          "alt": "기념품을 고른다면? — 장소를 담은 물건"
+        },
+        {
+          "src": "/images/assessments/s50-b.webp",
+          "pixels": 439,
+          "width": 146,
+          "alt": "기념품을 고른다면? — 의미가 떠오른 물건"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s51",
+      "images": [
+        {
+          "src": "/images/assessments/s51-a.webp",
+          "pixels": 440,
+          "width": 146,
+          "alt": "친구가 이사를 고민하면? — 조건 비교"
+        },
+        {
+          "src": "/images/assessments/s51-b.webp",
+          "pixels": 439,
+          "width": 146,
+          "alt": "친구가 이사를 고민하면? — 기대와 걱정 듣기"
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "id": "s52",
+      "images": [
+        {
+          "src": "/images/assessments/s52-a.webp",
+          "pixels": 440,
+          "width": 146,
+          "alt": "산책 갈림길에서는? — 정한 길"
+        },
+        {
+          "src": "/images/assessments/s52-b.webp",
+          "pixels": 439,
+          "width": 146,
+          "alt": "산책 갈림길에서는? — 새 길"
+        }
+      ],
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

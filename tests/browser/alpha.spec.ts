@@ -97,7 +97,7 @@ for (const [kind, width, height] of [
         page.getByRole("button", { name: "오늘 상태로 반영" }),
       ).toBeVisible();
       await shot("06-ai");
-      await nav.getByRole("button", { name: "나", exact: true }).click();
+      await nav.getByRole("button", { name: "My profile", exact: true }).click();
       await expect(page.getByText(/산책 친구/).first()).toBeVisible();
       await shot("07-profile");
       await page.getByRole("button", { name: "추가", exact: true }).click();
@@ -108,7 +108,7 @@ for (const [kind, width, height] of [
       await expect
         .poll(async () => (await api("home")).user.public_age)
         .toBe(true);
-      await page.getByLabel("언어").selectOption("en");
+      await page.getByLabel("Language").selectOption("en");
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
       await page.getByLabel("Appearance").selectOption("dark");
       await page.reload();
@@ -158,7 +158,7 @@ test("a failed settings save restores the last saved language", async ({
       body: JSON.stringify({ error: "unavailable" }),
     }),
   );
-  await page.getByLabel("언어").selectOption("en");
+  await page.getByLabel("Language").selectOption("en");
   await expect(page.locator("main [role='alert']")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "ko");
   await page.reload();

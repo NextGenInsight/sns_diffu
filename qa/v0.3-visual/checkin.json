@@ -1,0 +1,32 @@
+[
+  {
+    "lang": "ko",
+    "group": "mood",
+    "count": 3
+  },
+  {
+    "lang": "ko",
+    "group": "energy",
+    "count": 3
+  },
+  {
+    "lang": "ko",
+    "group": "social",
+    "count": 3
+  },
+  {
+    "lang": "en",
+    "group": "mood",
+    "count": 3
+  },
+  {
+    "lang": "en",
+    "group": "energy",
+    "count": 3
+  },
+  {
+    "lang": "en",
+    "group": "social",
+    "count": 3
+  }
+]

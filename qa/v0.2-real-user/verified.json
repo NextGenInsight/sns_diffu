@@ -1,0 +1,190 @@
+{
+  "log": [
+    {
+      "i": 0,
+      "name": "statistics",
+      "ok": false,
+      "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n    2,\n-   29,\n+   28,\n  ]"
+    },
+    {
+      "i": 0,
+      "name": "filter-ui",
+      "ok": true,
+      "value": {
+        "generation": 4,
+        "similar": 4,
+        "different": 3
+      }
+    },
+    {
+      "i": 0,
+      "name": "persistence",
+      "ok": true,
+      "value": {
+        "people": 1,
+        "journal": 1,
+        "ai": 0
+      }
+    },
+    {
+      "i": 1,
+      "name": "filter-ui",
+      "ok": true,
+      "value": {
+        "generation": 4,
+        "similar": 4,
+        "different": 7
+      }
+    },
+    {
+      "i": 1,
+      "name": "persistence",
+      "ok": true,
+      "value": {
+        "people": 1,
+        "journal": 1,
+        "ai": 0
+      }
+    },
+    {
+      "i": 2,
+      "name": "filter-ui",
+      "ok": true,
+      "value": {
+        "generation": 4,
+        "similar": 4,
+        "different": 12
+      }
+    },
+    {
+      "i": 2,
+      "name": "persistence",
+      "ok": true,
+      "value": {
+        "people": 1,
+        "journal": 1,
+        "ai": 0
+      }
+    },
+    {
+      "i": 3,
+      "name": "filter-ui",
+      "ok": true,
+      "value": {
+        "generation": 4,
+        "similar": 4,
+        "different": 12
+      }
+    },
+    {
+      "i": 3,
+      "name": "persistence",
+      "ok": true,
+      "value": {
+        "people": 1,
+        "journal": 1,
+        "ai": 0
+      }
+    },
+    {
+      "i": 0,
+      "name": "신고",
+      "ok": true,
+      "value": {
+        "target": "Nova_QA",
+        "otherSameTopic": 2
+      }
+    },
+    {
+      "i": 1,
+      "name": "신고",
+      "ok": false,
+      "error": "Error: 해당 작성자가 이미 숨겨져 있음"
+    },
+    {
+      "i": 2,
+      "name": "신고",
+      "ok": true,
+      "value": {
+        "target": "Luna_QA",
+        "otherSameTopic": 3
+      }
+    },
+    {
+      "i": 3,
+      "name": "신고",
+      "ok": true,
+      "value": {
+        "target": "Alex_QA",
+        "otherSameTopic": 3
+      }
+    },
+    {
+      "i": 0,
+      "name": "숨기기",
+      "ok": false,
+      "error": "Error: 해당 작성자가 이미 숨겨져 있음"
+    },
+    {
+      "i": 1,
+      "name": "숨기기",
+      "ok": true,
+      "value": {
+        "target": "Nova_QA",
+        "otherSameTopic": 0
+      }
+    },
+    {
+      "i": 2,
+      "name": "숨기기",
+      "ok": true,
+      "value": {
+        "target": "GPT_테스터",
+        "otherSameTopic": 2
+      }
+    },
+    {
+      "i": 3,
+      "name": "숨기기",
+      "ok": true,
+      "value": {
+        "target": "Luna_QA",
+        "otherSameTopic": 2
+      }
+    },
+    {
+      "i": 0,
+      "name": "차단",
+      "ok": false,
+      "error": "Error: 해당 작성자가 이미 숨겨져 있음"
+    },
+    {
+      "i": 1,
+      "name": "차단",
+      "ok": true,
+      "value": {
+        "target": "Alex_QA",
+        "otherSameTopic": 1
+      }
+    },
+    {
+      "i": 2,
+      "name": "차단",
+      "ok": true,
+      "value": {
+        "target": "Nova_QA",
+        "otherSameTopic": 1
+      }
+    },
+    {
+      "i": 3,
+      "name": "차단",
+      "ok": true,
+      "value": {
+        "target": "GPT_테스터",
+        "otherSameTopic": 1
+      }
+    }
+  ],
+  "issues": []
+}

@@ -4,10 +4,11 @@ import { z } from "zod";
 import { service, session, hash, Fault } from "@/server/service";
 import { store } from "@/server/db";
 import { authClient, cookieOptions } from "@/server/auth";
+import { isPrivateNetworkHost } from "@/server/local-network";
 import { features } from "@/config/features";
 export const runtime = "nodejs";
 const actions = new Set(
-  "home demo register logout assessment applyAssessment email google verify guestAnswer shared settings preferences manual daily vote person journal remove links share revoke post feed engage ai decide birthday".split(
+  "home demo register logout assessment applyAssessment email google verify guestAnswer shared settings preferences manual daily vote pollResult person journal remove links share revoke post feed engage ai decide birthday".split(
     " ",
   ),
 );
@@ -33,7 +34,7 @@ export async function POST(
       throw new Fault("invalid", 403);
     if (
       features.demo &&
-      !["localhost", "127.0.0.1", "[::1]"].includes(new URL(origin).hostname)
+      !isPrivateNetworkHost(new URL(origin).hostname)
     )
       throw new Fault("invalid", 403);
     const raw = await req.text();

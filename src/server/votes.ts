@@ -1,14 +1,20 @@
 import { features as f } from "../config/features";
+import { estimatePercent } from "../config/poll-reference";
 import { types, polls } from "../lib/bank";
 import { ageGroups } from "../config/app";
 import type { Query, Row } from "./db";
 type VoteSnapshot = { mine: string; rows: Row[]; at: Date | string };
+
+function isSmallSample(rows: Row[]) {
+  return rows.reduce((total, row) => total + row.n, 0) < f.minCohort;
+}
 
 export async function voteResults(
   q: Query,
   owner: string,
   question?: string,
   scope: "demo" | "member" = f.demo ? "demo" : "member",
+  newVote = false,
 ) {
   const result: Record<string, ReturnType<typeof summarizeVotes> | null> =
     Object.fromEntries(
@@ -25,7 +31,8 @@ export async function voteResults(
   // Acquire cold-question locks in the same order in every transaction.
   for (const vote of votes) {
     let snapshot = vote;
-    if (!vote.at) {
+    const refreshEstimate = newVote && vote.at && isSmallSample(vote.rows);
+    if (!vote.at || refreshEstimate) {
       // Compatible with the foreign-key locks taken by concurrent voters.
       await q("select id from questions where id=$1 for no key update", [
         vote.question,
@@ -34,7 +41,7 @@ export async function voteResults(
         "select groups->'rows' as rows,sampled_at as at from question_vote_aggregates where question=$1 and groups->>'scope'=$3 and sampled_at>statement_timestamp()-$2*interval '1 second'",
         [vote.question, f.statsSeconds, scope],
       );
-      if (!fresh) {
+      if (!fresh || (newVote && isSmallSample(fresh.rows))) {
         [fresh] = await q(
           `insert into question_vote_aggregates(question,sampled_at,groups)
            select $1,statement_timestamp(),jsonb_build_object('scope',$2::text,'rows',coalesce(jsonb_agg(counts),'[]'::jsonb))
@@ -48,12 +55,15 @@ export async function voteResults(
       }
       snapshot = { ...vote, ...fresh };
     }
-    result[vote.question] = summarizeVotes(snapshot as VoteSnapshot);
+    result[vote.question] = summarizeVotes(
+      snapshot as VoteSnapshot,
+      vote.question,
+    );
   }
   return result;
 }
 
-function summarizeVotes(entry: VoteSnapshot) {
+function summarizeVotes(entry: VoteSnapshot, question: string) {
   const counts = (rows: Row[]) => {
     const a = rows.reduce((n, r) => n + (r.choice === "a" ? r.n : 0), 0),
       b = rows.reduce((n, r) => n + (r.choice === "b" ? r.n : 0), 0);
@@ -70,6 +80,7 @@ function summarizeVotes(entry: VoteSnapshot) {
   return {
     mine: entry.mine,
     total: all.total,
+    estimateA: estimatePercent(question, all.a, all.total, f.minCohort),
     overall: all.total >= f.minCohort ? all : null,
     types: groups(types, "type"),
     ages: groups(ageGroups, "age_group"),

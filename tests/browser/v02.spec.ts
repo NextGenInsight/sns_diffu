@@ -53,7 +53,7 @@ for (const [device, width, height, lang] of [
           },
         });
       });
-      await page.route("**/art/scenes/walk.svg", (route) =>
+      await page.route("**/images/assessments/s1-b.webp", (route) =>
         route.fulfill({ status: 404, body: "" }),
       );
       await page.goto("/");

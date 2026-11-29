@@ -265,13 +265,19 @@ export async function service(action: string, d: Row, subject: string | null) {
         );
         return {};
       }
+      case "pollResult": {
+        const poll = z.enum(polls.map((x) => x.id)).parse(d.poll);
+        return (await voteResults(q, u.id, poll))[poll];
+      }
       case "vote": {
         const poll = z.enum(polls.map((x) => x.id)).parse(d.poll);
-        await q(
-          "insert into question_votes values($1,$2,$3,$4,$5) on conflict do nothing",
+        const inserted = await q(
+          "insert into question_votes values($1,$2,$3,$4,$5) on conflict do nothing returning question",
           [u.id, poll, choice.parse(d.choice), u.type, u.age_group],
         );
-        return (await voteResults(q, u.id, poll))[poll];
+        return (
+          await voteResults(q, u.id, poll, undefined, inserted.length > 0)
+        )[poll];
       }
       case "person": {
         const args = [

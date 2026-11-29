@@ -96,7 +96,14 @@ describe("privacy and participation", () => {
     expect((await call("home")).votes.comfort).toBe(null);
     await call("vote", { poll: "comfort", choice: "b" });
     const v = await call("vote", { poll: "comfort", choice: "a" });
-    expect(v).toMatchObject({ total: 1, overall: null, mine: "b" });
+    expect(v).toMatchObject({
+      total: 1,
+      overall: null,
+      mine: "b",
+      estimateA: 46,
+    });
+    expect(await call("pollResult", { poll: "comfort" })).toEqual(v);
+    expect(await call("pollResult", { poll: "comfort" }, "second")).toBeNull();
   });
   it("excludes consented guest replies and revokes shared links", async () => {
     const { token } = await call("share", { poll: "comfort" });
@@ -130,6 +137,7 @@ describe("privacy and participation", () => {
     );
     const v = (await call("home")).votes.comfort;
     expect(v.overall).toEqual({ a: 29, b: 1, total: 30 });
+    expect(v.estimateA).toBe(97);
     expect(v.types.ENTJ.total).toBe(30);
     expect(v.ages["60+"]).toBe(null);
   });
@@ -383,7 +391,9 @@ describe("V0.1 Alpha audit", () => {
     const votes = await Promise.all(
       owners.map((o) => call("vote", { poll, choice: "a" }, o)),
     );
-    expect(new Set(votes.map((v) => new Date(v.at).getTime())).size).toBe(1);
+    const mature = votes.filter((v) => v.total >= 30);
+    expect(mature.length).toBeGreaterThan(0);
+    expect(new Set(mature.map((v) => new Date(v.at).getTime())).size).toBe(1);
     const repeat = await Promise.all(
       Array.from({ length: 24 }, () =>
         call("vote", { poll, choice: "b" }, owners[0]),

@@ -13,13 +13,20 @@ test("mobile guest assessment, adult signup, language, journal, vote and AI", as
   await page.locator("dialog .modalTop button").click();
   await page
     .locator(".mobileNav")
-    .getByRole("button", { name: "나", exact: true })
+    .getByRole("button", { name: "My profile", exact: true })
     .click();
+  await expect(
+    page.getByRole("heading", { name: "Profile settings" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Language")).toHaveValue("ko");
+  await expect(
+    page.getByLabel("Appearance").locator("option:checked"),
+  ).toHaveText("Light");
   await page.getByLabel("닉네임").fill("테스트");
   await page.getByLabel("만 18세 이상입니다").check();
   await page.getByRole("button", { name: "프로필 만들기" }).click();
   await expect(page.getByRole("button", { name: "로그아웃" })).toBeVisible();
-  await page.getByLabel("언어").selectOption("en");
+  await page.getByLabel("Language").selectOption("en");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -31,8 +38,14 @@ test("mobile guest assessment, adult signup, language, journal, vote and AI", as
   await expect(page.getByText("나만의 기록")).toBeVisible();
   await nav.getByRole("button", { name: "Today" }).click();
   await page.locator(".pollcard").first().click();
+  await expect(page.locator("dialog .pollEstimate")).toContainText(
+    "Starting reference",
+  );
   await page.locator("dialog .choices button").first().click();
   await expect(page.locator("dialog")).toContainText("My actual answer");
+  await expect(page.locator("dialog .pollEstimate")).toContainText(
+    "Estimated choices",
+  );
   await page.locator("dialog .modalTop button").click();
   await nav.getByRole("button", { name: "AI", exact: true }).click();
   await page.locator("textarea").fill("I am tired");
@@ -122,7 +135,7 @@ test("guest language survives reload and requests from other origins are rejecte
 }) => {
   await page.goto("/");
   await page.locator(".profileBadge").click();
-  await page.getByLabel("언어").selectOption("en");
+  await page.getByLabel("Language").selectOption("en");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   const denied = await request.post("/api/v1/home", {

@@ -1,6 +1,7 @@
 "use client";
 import { dailyTitle, skyPrompt, guidance, dailyArt } from "@/lib/daily";
 import { useState, useEffect, useRef, type FormEvent } from "react";
+import { features } from "@/config/features";
 import { brand } from "@/config/brand";
 import { dayKey, ageLabel, type Lang } from "@/config/app";
 import { copy, type Key } from "@/lib/copy";
@@ -14,10 +15,30 @@ import {
 } from "@/lib/bank";
 import { AssessmentResult, type Report } from "@/components/AssessmentResult";
 import { FeedPost } from "@/components/FeedPost";
-import { Bar, Insight, type Distribution } from "@/components/Insight";
-import { choiceArt } from "@/config/assessment-art";
+import {
+  Bar,
+  Insight,
+  ReferenceBar,
+  type Distribution,
+} from "@/components/Insight";
+import { choiceArt, sceneCover, sceneOption } from "@/config/assessment-art";
 type Data = Record<string, any>;
 type Mode = keyof typeof modes;
+function randomId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")
+    return crypto.randomUUID();
+  const b = new Uint8Array(16);
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.getRandomValues === "function"
+  )
+    crypto.getRandomValues(b);
+  else for (let i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (v) => v.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
 const tabs = ["today", "feed", "journal", "ai", "me"] as const;
 type Tab = (typeof tabs)[number];
 const paths = [
@@ -57,6 +78,11 @@ async function api(action: string, data: Data = {}) {
 const topics = ["work", "love", "life", "hobby"] as const,
   ages = ["18-19", "20", "30", "40", "50", "60+"],
   moods = ["low", "mid", "high"] as const;
+const checkInSteps = [
+  { id: "mood", options: moods },
+  { id: "energy", options: ["rest", "steady", "full"] },
+  { id: "social", options: ["alone", "few", "many"] },
+] as const;
 export default function Studio() {
   const [lang, setLang] = useState<Lang>("ko"),
     [theme, setTheme] = useState("light"),
@@ -203,6 +229,14 @@ export default function Studio() {
     }
   }, [panel, mode, index, adaptive]);
   useEffect(() => {
+    if (panel !== "check") return;
+    const next = checkInSteps[daily.length + 1];
+    for (const key of next?.options ?? []) {
+      const art = sceneOption(next.id, key);
+      if (art) new Image().src = art.src;
+    }
+  }, [panel, daily.length]);
+  useEffect(() => {
     const content = dialog.current?.querySelector(".modalBody");
     if (content) content.scrollTop = 0;
     if (panel === "test")
@@ -333,6 +367,29 @@ export default function Studio() {
     }
     localStorage.setItem("lang", newLang);
   }
+  function optionImage(question: typeof poll, index: number) {
+    const art = choiceArt(question, index);
+    return (
+      <img
+        src={art.src}
+        alt={art.alt?.[lang] ?? question.options[index][k]}
+        onError={({ currentTarget }) => {
+          if (currentTarget.getAttribute("src") !== art.fallback)
+            currentTarget.src = art.fallback;
+        }}
+      />
+    );
+  }
+  function checkInImage(group: string, key: string, compact = false) {
+    const art = sceneOption(group, key);
+    if (!art) return null;
+    return (
+      <img
+        src={compact ? (art.thumbnail ?? art.src) : art.src}
+        alt={art.alt[lang]}
+      />
+    );
+  }
   function pollCard(p: typeof poll, i: number) {
     const lead = i === 0 && p.id === featured[0].id;
     return (
@@ -342,11 +399,12 @@ export default function Studio() {
         onClick={() => openPoll(p.id)}
       >
         <div className="pollArt">
-          {lead ? (
+          {sceneCover(p.id) || lead ? (
             <img
               className="featureIllo"
-              src={"/art/questions/" + p.id + ".svg"}
-              alt=""
+              loading={lead ? "eager" : "lazy"}
+              src={sceneCover(p.id) ?? "/art/questions/" + p.id + ".svg"}
+              alt={p.options.map((o) => o[k]).join(" / ")}
             />
           ) : (
             <>
@@ -391,6 +449,45 @@ export default function Studio() {
   const title = home.daily ? dailyTitle(u?.type, home.daily) : "refresh";
   const tip = guidance(dayKey(), home.daily, k);
   const featuredVote = home.votes?.[featured[0].id];
+  const watchedPoll =
+    panel === "poll" && !external && vote
+      ? pid
+      : !panel && tab === "feed" && featuredVote
+        ? featured[0].id
+        : null;
+  useEffect(() => {
+    if (!watchedPoll || !u?.id) return;
+    let active = true;
+    let pending = false;
+    async function update() {
+      if (document.hidden || pending) return;
+      pending = true;
+      try {
+        const result = await api("pollResult", { poll: watchedPoll });
+        if (active && result)
+          setHome((current) =>
+            current.user?.id === u.id
+              ? {
+                  ...current,
+                  votes: { ...current.votes, [watchedPoll!]: result },
+                }
+              : current,
+          );
+      } catch {
+        // Keep the last timestamped result while offline. Retry next interval.
+      } finally {
+        pending = false;
+      }
+    }
+    void update();
+    const timer = window.setInterval(update, features.statsSeconds * 1000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [watchedPoll, u?.id]);
   function postCard(post: Data) {
     return (
       <FeedPost
@@ -517,7 +614,8 @@ export default function Studio() {
                         })
                       }
                     >
-                      {v}
+                      {checkInImage("mood", moods[i], true) ?? v}
+                      <span>{t(moods[i])}</span>
                     </button>
                   ))}
                 </div>
@@ -685,7 +783,7 @@ export default function Studio() {
                     )
                   }
                 >
-                  <option value="ko">한국어</option>
+                  <option value="ko">Korean</option>
                   <option value="en">English</option>
                 </select>
               </label>
@@ -1011,7 +1109,13 @@ export default function Studio() {
                 <article className="box">
                   <small>{t("stats")}</small>
                   <h3>{featured[0].q[k]}</h3>
-                  <Insight vote={featuredVote} people={[]} k={k} compact />
+                  <Insight
+                    poll={featured[0]}
+                    vote={featuredVote}
+                    people={[]}
+                    k={k}
+                    compact
+                  />
                   <button
                     className="textBtn"
                     onClick={() => openPoll(featured[0].id)}
@@ -1110,7 +1214,7 @@ export default function Studio() {
                       const request =
                         pending?.subject === u.id && pending?.text === text
                           ? pending
-                          : { subject: u.id, text, key: crypto.randomUUID() };
+                          : { subject: u.id, text, key: randomId() };
                       pendingReflection.current = request;
                       const v = await api("ai", {
                         text,
@@ -1221,22 +1325,14 @@ export default function Studio() {
                 <h2 tabIndex={-1}>{questions[index].q[k]}</h2>
                 <div className="choices">
                   {questions[index].options.map((option, i) => {
-                    const art = choiceArt(questions[index], i);
                     return (
                       <button
                         key={i}
+                        aria-label={option[k]}
                         disabled={busy}
                         onClick={() => answer(i ? "b" : "a")}
                       >
-                        <img
-                          src={art.src}
-                          alt=""
-                          onError={(e) => {
-                            const img = e.currentTarget;
-                            if (img.getAttribute("src") !== art.fallback)
-                              img.src = art.fallback;
-                          }}
-                        />
+                        {optionImage(questions[index], i)}
                         {option[k]}
                       </button>
                     );
@@ -1274,16 +1370,11 @@ export default function Studio() {
           {panel === "check" && (
             <>
               <small>{daily.length + 1} / 3</small>
-              <h2>
-                {t((["mood", "energy", "social"] as const)[daily.length])}
-              </h2>
-              {(
-                [moods, ["rest", "steady", "full"], ["alone", "few", "many"]][
-                  daily.length
-                ] || []
-              ).map((v, i) => (
+              <h2>{t(checkInSteps[daily.length].id)}</h2>
+              {checkInSteps[daily.length].options.map((v, i) => (
                 <button
                   className="option"
+                  aria-label={t(v as Key)}
                   key={v}
                   onClick={() => {
                     if (daily.length === 2)
@@ -1295,15 +1386,7 @@ export default function Studio() {
                     else setDaily([...daily, i]);
                   }}
                 >
-                  <span aria-hidden="true">
-                    {
-                      [
-                        ["🌧️", "⛅", "☀️"],
-                        ["🌱", "🌿", "🌳"],
-                        ["🌙", "🤝", "🎉"],
-                      ][daily.length][i]
-                    }{" "}
-                  </span>
+                  {checkInImage(checkInSteps[daily.length].id, v)}
                   {t(v as Key)}
                 </button>
               ))}
@@ -1326,6 +1409,7 @@ export default function Studio() {
                 {poll.options.map((v, i) => (
                   <button
                     key={i}
+                    aria-label={v[k]}
                     disabled={busy || (!external && !!vote)}
                     onClick={() =>
                       external
@@ -1349,11 +1433,12 @@ export default function Studio() {
                           )
                     }
                   >
-                    <img src={"/art/" + poll.art[i] + ".svg"} alt="" />
+                    {optionImage(poll, i)}
                     {v[k]}
                   </button>
                 ))}
               </div>
+              {!vote && !external && <ReferenceBar poll={poll} k={k} />}
               {vote && !external && (
                 <>
                   <p>
@@ -1361,6 +1446,7 @@ export default function Studio() {
                     {poll.options[vote.mine === "a" ? 0 : 1][k]}
                   </p>
                   <Insight
+                    poll={poll}
                     vote={vote as Distribution}
                     people={actualPeople}
                     k={k}
